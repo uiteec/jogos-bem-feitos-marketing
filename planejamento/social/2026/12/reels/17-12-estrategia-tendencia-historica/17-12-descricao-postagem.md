@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 17/09, "Quentes, neutras, atrasadas e frias"
+# Descrição da postagem: Reel 17/12, "Quentes, neutras, atrasadas e frias"
 
 ## Texto pronto (copiar tudo de uma vez)
 

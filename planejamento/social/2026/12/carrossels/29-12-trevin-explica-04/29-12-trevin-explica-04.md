@@ -1,8 +1,8 @@
-# Carrossel de 29/09: "Trevin Explica #04: número repetido pode sair de novo?"
+# Carrossel de 29/12: "Trevin Explica #04: número repetido pode sair de novo?"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 29/09 |
+| Data | Ter 29/12 |
 | Rede | Instagram |
 | Funil | Meio |
 | Série | Trevin Explica (episódio 4) |
@@ -11,7 +11,7 @@
 
 **Ideia:** quarto episódio da série. Usa a Lotofácil (15 de 25 dezenas sorteadas) pra mostrar por que repetição entre concursos consecutivos é normal, e não um número "descansando".
 
-**Nota:** postado no mesmo dia do reel "Trevin resume o mês" (`../../09/reels/29-09-fechamento-trevin/`), que já estava no calendário fechado de setembro. Os dois convivem no mesmo dia por decisão do usuário.
+**Nota:** postado no mesmo dia do reel "Trevin resume o mês" (`../../reels/29-12-fechamento-trevin/`), que já estava no calendário fechado de setembro. Os dois convivem no mesmo dia por decisão do usuário.
 
 ## Slides (6 páginas)
 

@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 12/09, "aleatório não é variedade"
+# Descrição da postagem: Reel 12/12, "aleatório não é variedade"
 
 ## Texto pronto (copiar tudo de uma vez)
 

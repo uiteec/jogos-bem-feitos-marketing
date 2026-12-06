@@ -1,8 +1,8 @@
-# Carrossel de 08/09: "Trevin Explica #03: uma IA prevê os próximos números?"
+# Carrossel de 06/12: "Trevin Explica #03: uma IA prevê os próximos números?"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 08/09 |
+| Data | Dom 06/12 |
 | Rede | Instagram |
 | Funil | Meio |
 | Série | Trevin Explica (episódio 3) |
@@ -11,7 +11,7 @@
 
 **Ideia:** terceiro episódio da série. Desmonta a expectativa de que IA "prevê" o sorteio e usa isso pra explicar o que o Trevin realmente faz: analisar dados e montar jogos por estratégia, não adivinhar números.
 
-**Nota:** postado no mesmo dia do reel "Resgate automático de valores" (`../../09/reels/08-09-extensao-resgate-valores/`), que já estava no calendário fechado de setembro. Os dois convivem no mesmo dia por decisão do usuário.
+**Nota:** planejado para Ter 08/09, no mesmo dia do reel "Resgate automático de valores", que já estava no calendário fechado de setembro. Os dois atrasaram e saíram em dias diferentes: o reel em 04/10 (`../../../10/reels/04-10-extensao-resgate-valores/`) e este carrossel em 06/12.
 
 ## Slides (6 páginas)
 

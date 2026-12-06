@@ -1,6 +1,6 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "aleatório não é variedade"
 
-Reel 12/09, mesmo formato do reel 27/08 e do reel 08/09: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
+Reel 12/12, mesmo formato do reel 27/08 e do reel 04/10: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
 
 ---
 
@@ -34,7 +34,7 @@ Ler como um áudio único e contínuo (não 9 arquivos separados): as pausas nat
 | 8. "Porque se você vai fazer..." | Cena 5 (geração em lote organizada) | ~7–8s |
 | 9. "Eu sou o Trevin. Me segue..." | Cena 6 (CTA) | ~3s |
 
-*Não apressar a fala pra caber num tempo fixo. Se o áudio real sair mais longo (o total estimado aqui já passa de 40 segundos), é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels de 27/08 e 08/09.
+*Não apressar a fala pra caber num tempo fixo. Se o áudio real sair mais longo (o total estimado aqui já passa de 40 segundos), é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels de 27/08 e 04/10.
 
 ---
 
@@ -46,7 +46,7 @@ A Fala 9 cita o nome "Trevin". A pronúncia correta é **tre-VIN** (força na ú
 
 ## VOZ DO TREVIN
 
-Português brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels de 24/08, 27/08 e 08/09.
+Português brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels de 24/08, 27/08 e 04/10.
 
 ### Ritmo por fala
 
@@ -69,4 +69,4 @@ Trilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos son
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `12-09-gerador-ia-teaser.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `12-12-gerador-ia-teaser.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.

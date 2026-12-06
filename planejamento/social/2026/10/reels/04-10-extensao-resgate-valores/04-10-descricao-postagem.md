@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 08/09, "Você lembra de resgatar todos os seus prêmios?"
+# Descrição da postagem: Reel 04/10, "Você lembra de resgatar todos os seus prêmios?"
 
 ## Texto pronto (copiar tudo de uma vez)
 

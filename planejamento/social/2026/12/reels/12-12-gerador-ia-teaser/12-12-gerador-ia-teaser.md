@@ -1,19 +1,19 @@
-# Reel 12/09: "aleatório não é variedade"
+# Reel 12/12: "aleatório não é variedade"
 
 | Campo | Valor |
 |---|---|
-| Data | Sáb 12/09 |
+| Data | Sáb 12/12 |
 | Rede | Instagram / TikTok |
 | Funil | Meio |
 | Capítulo | 3 – Gerador de IA |
 | Objetivo | Educação / Seguidores |
 | Métrica principal | Salvamentos e retenção até o fim |
 
-**Ideia:** mostrar o problema de gerar vários jogos só no aleatório puro (todos saem parecidos) e apresentar as 5 estratégias do Trevin como a solução, sem entrar no detalhe de cada uma (isso fica pro carrossel de 15/09 e pros reels de 17/09 e 19/09).
+**Ideia:** mostrar o problema de gerar vários jogos só no aleatório puro (todos saem parecidos) e apresentar as 5 estratégias do Trevin como a solução, sem entrar no detalhe de cada uma (isso fica pro carrossel de 15/12 e pros reels de 17/12 e 19/12).
 
 **Hook:** "Se você gera vários jogos e deixa tudo no aleatório, pode estar cometendo um erro."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `12-09-audio-fala.md` e `12-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `12-12-audio-fala.md` e `12-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 

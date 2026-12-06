@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 24/09, "Quem organiza o bolão do seu grupo hoje?"
+# Descrição da postagem: Reel 24/12, "Quem organiza o bolão do seu grupo hoje?"
 
 ## Texto pronto (copiar tudo de uma vez)
 

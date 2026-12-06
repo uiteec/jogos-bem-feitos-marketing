@@ -1,8 +1,8 @@
-# Reel 24/09: "Quem organiza o bolão do seu grupo hoje?"
+# Reel 24/12: "Quem organiza o bolão do seu grupo hoje?"
 
 | Campo | Valor |
 |---|---|
-| Data | Qui 24/09 |
+| Data | Qui 24/12 |
 | Rede | Instagram / TikTok |
 | Funil | Fundo |
 | Capítulo | 5 – Bolões |
@@ -13,7 +13,7 @@
 
 **Hook:** "Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?"
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `24-09-audio-fala.md` e `24-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `24-12-audio-fala.md` e `24-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 

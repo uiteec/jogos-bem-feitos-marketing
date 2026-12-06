@@ -1,8 +1,8 @@
-# Reel 08/09: "Você lembra de resgatar todos os seus prêmios?"
+# Reel 04/10: "Você lembra de resgatar todos os seus prêmios?"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 08/09 |
+| Data | Dom 04/10 |
 | Rede | Instagram / TikTok |
 | Funil | Fundo |
 | Capítulo | 2 – Extensão |
@@ -13,7 +13,7 @@
 
 **Hook:** "Prêmio de loteria tem prazo de resgate. Depois disso, o dinheiro simplesmente some."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `08-09-audio-fala.md` e `08-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar/gerar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `04-10-audio-fala.md` e `04-10-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar/gerar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 

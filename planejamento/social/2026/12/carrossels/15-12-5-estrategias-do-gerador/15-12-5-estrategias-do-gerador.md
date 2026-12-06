@@ -1,8 +1,8 @@
-# Carrossel de 15/09: "As 5 estratégias do gerador, em uma frase cada"
+# Carrossel de 15/12: "As 5 estratégias do gerador, em uma frase cada"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 15/09 |
+| Data | Ter 15/12 |
 | Rede | Instagram |
 | Funil | Meio |
 | Capítulo | 3 – Gerador de IA |

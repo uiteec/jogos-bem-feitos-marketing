@@ -1,6 +1,6 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "Quem organiza o bolão do seu grupo hoje?"
 
-Reel 24/09, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
+Reel 24/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
 
 ---
 
@@ -57,4 +57,4 @@ Trilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos son
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `24-09-gerencie-seu-bolao.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `24-12-gerencie-seu-bolao.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.

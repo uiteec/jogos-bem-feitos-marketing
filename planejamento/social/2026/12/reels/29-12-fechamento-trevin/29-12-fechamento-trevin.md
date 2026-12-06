@@ -1,19 +1,19 @@
-# Reel 29/09: "Eu organizo, eu gero, eu insiro, eu resgato"
+# Reel 29/12: "Eu organizo, eu gero, eu insiro, eu resgato"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 29/09 |
+| Data | Ter 29/12 |
 | Rede | Instagram / TikTok |
 | Funil | Fundo |
 | Capítulo | Fechamento |
 | Objetivo | Conversão |
 | Métrica principal | Cadastros |
 
-**Ideia:** fechar o mês com o Trevin recapitulando, em 1ª pessoa, os 5 capítulos mostrados em setembro, amarrando tudo num CTA final de conta grátis.
+**Ideia:** fechar a série com o Trevin recapitulando, em 1ª pessoa, os 5 capítulos mostrados desde agosto, amarrando tudo num CTA final de conta grátis.
 
-**Hook:** "Setembro foi sobre isso. Recapitulando."
+**Hook:** "Foi isso que eu te mostrei até aqui. Recapitulando."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `29-09-audio-fala.md` e `29-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `29-12-audio-fala.md` e `29-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 
@@ -31,11 +31,11 @@ Logo + CTA forte, Fala 3.
 
 ## Direção visual
 
-Funciona como um recap/trailer de encerramento: reaproveitar literalmente os clipes gravados ao longo do mês (27/08, 08/09, 12-19/09, 22/09, 24-26/09) em vez de gravar cenas novas, reforçando que é o fechamento de uma série, não um post avulso.
+Funciona como um recap/trailer de encerramento: reaproveitar literalmente os clipes gravados ao longo do mês (27/08, 04/10, 12-19/12, 22/12, 24-26/12) em vez de gravar cenas novas, reforçando que é o fechamento de uma série, não um post avulso.
 
 ## Legenda
 
-"Um mês, cinco capítulos, um assistente só cuidando de tudo isso pra você. Cria sua conta grátis e deixa outubro começar organizado."
+"Cinco capítulos, um assistente só cuidando de tudo isso pra você. Cria sua conta grátis e deixa 2027 começar organizado."
 
 **CTA:** Criar conta grátis.
 

@@ -1,15 +1,15 @@
-# Carrossel de 26/09: "Quem já pagou. Quem ainda deve."
+# Carrossel de 26/12: "Quem já pagou. Quem ainda deve."
 
 | Campo | Valor |
 |---|---|
-| Data | Sáb 26/09 |
+| Data | Sáb 26/12 |
 | Rede | Instagram |
 | Funil | Fundo |
 | Capítulo | 5 – Bolões |
 | Objetivo | Cadastros |
 | Métrica principal | Cliques e cadastros |
 
-**Ideia:** aprofundar o recurso de jogadores/saldo mostrado no reel de 24/09, detalhando como o controle de valores por participante funciona.
+**Ideia:** aprofundar o recurso de jogadores/saldo mostrado no reel de 24/12, detalhando como o controle de valores por participante funciona.
 
 ## Slides (5 páginas)
 

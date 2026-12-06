@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 22/09, "Agrupe seus jogos do seu jeito"
+# Descrição da postagem: Reel 22/12, "Agrupe seus jogos do seu jeito"
 
 ## Texto pronto (copiar tudo de uma vez)
 

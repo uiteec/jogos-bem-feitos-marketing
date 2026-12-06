@@ -21,6 +21,8 @@ planejamento/
   social/             Planejamento de social media, organizado por ano/mês
     2026/
       09/             Calendário e pautas de setembro/2026
+      10/             Peças de setembro que saíram em outubro
+      12/             Peças de setembro adiadas para dezembro/2026
 ```
 
 ## Como usar

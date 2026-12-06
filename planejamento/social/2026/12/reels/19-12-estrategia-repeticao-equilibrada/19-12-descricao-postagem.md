@@ -1,4 +1,4 @@
-# Descrição da postagem: Reel 19/09, "Por que repetir dezenas não é chute"
+# Descrição da postagem: Reel 19/12, "Por que repetir dezenas não é chute"
 
 ## Texto pronto (copiar tudo de uma vez)
 

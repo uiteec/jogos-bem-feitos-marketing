@@ -1,8 +1,8 @@
-# Reel 19/09: "Por que repetir dezenas não é chute"
+# Reel 19/12: "Por que repetir dezenas não é chute"
 
 | Campo | Valor |
 |---|---|
-| Data | Sáb 19/09 |
+| Data | Sáb 19/12 |
 | Rede | Instagram / TikTok |
 | Funil | Meio |
 | Capítulo | 3 – Gerador de IA |
@@ -13,7 +13,7 @@
 
 **Hook:** "Por que repetir dezenas do concurso anterior não é chute."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `19-09-audio-fala.md` e `19-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `19-12-audio-fala.md` e `19-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 
@@ -34,7 +34,7 @@ CTA final, Fala 5.
 
 ## Direção visual
 
-Reaproveitar a mesma linguagem visual do reel de Tendência Histórica (17/09), criando uma dupla reconhecível de "estratégias em destaque" dentro do capítulo do gerador.
+Reaproveitar a mesma linguagem visual do reel de Tendência Histórica (17/12), criando uma dupla reconhecível de "estratégias em destaque" dentro do capítulo do gerador.
 
 ## Legenda
 

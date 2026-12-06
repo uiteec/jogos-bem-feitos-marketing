@@ -1,8 +1,8 @@
-# Reel 17/09: "Quentes, neutras, atrasadas e frias"
+# Reel 17/12: "Quentes, neutras, atrasadas e frias"
 
 | Campo | Valor |
 |---|---|
-| Data | Qui 17/09 |
+| Data | Qui 17/12 |
 | Rede | Instagram / TikTok |
 | Funil | Meio |
 | Capítulo | 3 – Gerador de IA |
@@ -13,7 +13,7 @@
 
 **Hook:** "Quentes, neutras, atrasadas e frias. Não é chute, é classificação."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `17-09-audio-fala.md` e `17-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `17-12-audio-fala.md` e `17-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 

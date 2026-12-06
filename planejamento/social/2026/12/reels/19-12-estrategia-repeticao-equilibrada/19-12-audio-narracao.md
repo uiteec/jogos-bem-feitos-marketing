@@ -1,6 +1,6 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "Por que repetir dezenas não é chute"
 
-Reel 19/09, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
+Reel 19/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
 
 ---
 
@@ -38,7 +38,7 @@ Esta narração não cita o nome "Trevin" em nenhuma fala. Caso alguma versão f
 
 ## VOZ DO TREVIN
 
-Português brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série, mantendo a dupla temática com o reel de 17/09.
+Português brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série, mantendo a dupla temática com o reel de 17/12.
 
 ### Ritmo por fala
 
@@ -60,4 +60,4 @@ Trilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos son
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `19-09-estrategia-repeticao-equilibrada.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `19-12-estrategia-repeticao-equilibrada.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.

@@ -14,8 +14,10 @@ Estrutura semanal recorrente. Como o feed este mês é um tour de funcionalidade
 
 ## Ajustes por capítulo
 
+> Os capítulos 3 a 5 foram adiados para dezembro (ver nota de 06/12/2026 em `../calendario.md`). As datas abaixo já estão atualizadas.
+
 - **Capítulo 1 (01–05/09), Trevin:** segunda e quarta apresentam o Trevin como personagem antes do primeiro reel, criando expectativa.
 - **Capítulo 2 (05–12/09), Extensão:** sexta (entretenimento) vira "confie ou desconfie": enquete rápida sobre medo de instalar extensão que mexe no site da Caixa, puxando pra tranquilizar sobre segurança/confirmação manual.
-- **Capítulo 3 (12–19/09), Gerador/estratégias:** quarta (quiz) faz uma pergunta por semana sobre uma das 5 estratégias, virando uma mini "prova" ao longo do capítulo.
-- **Capítulo 4 (22/09), Agrupamento:** semana curta (1 post no feed), reforçar com 2–3 stories extras ao longo da semana mostrando exemplos reais de nomes de grupo.
-- **Capítulo 5 (24–29/09), Bolões:** domingo de 27/09 é o ponto alto do pilar comunidade do mês, pergunta aberta sobre como cada um organiza bolão hoje, puxando direto pro carrossel de saldo (26/09) e pro fechamento (29/09).
+- **Capítulo 3 (12–19/12), Gerador/estratégias:** quarta (quiz) faz uma pergunta por semana sobre uma das 5 estratégias, virando uma mini "prova" ao longo do capítulo.
+- **Capítulo 4 (22/12), Agrupamento:** semana curta (1 post no feed), reforçar com 2–3 stories extras ao longo da semana mostrando exemplos reais de nomes de grupo.
+- **Capítulo 5 (24–29/12), Bolões:** domingo de 27/12 é o ponto alto do pilar comunidade do mês, pergunta aberta sobre como cada um organiza bolão hoje, puxando direto pro carrossel de saldo (26/12) e pro fechamento (29/12).

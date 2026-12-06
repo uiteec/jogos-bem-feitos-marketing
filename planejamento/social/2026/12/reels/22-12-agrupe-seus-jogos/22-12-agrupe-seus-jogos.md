@@ -1,8 +1,8 @@
-# Reel 22/09: "Agrupe seus jogos do seu jeito"
+# Reel 22/12: "Agrupe seus jogos do seu jeito"
 
 | Campo | Valor |
 |---|---|
-| Data | Ter 22/09 |
+| Data | Ter 22/12 |
 | Rede | Instagram / TikTok |
 | Funil | Fundo |
 | Capítulo | 4 – Agrupamento |
@@ -13,7 +13,7 @@
 
 **Hook:** "80 jogos salvos não é organização. É bagunça com nome bonito."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `22-09-audio-fala.md` e `22-09-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `22-12-audio-fala.md` e `22-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 
