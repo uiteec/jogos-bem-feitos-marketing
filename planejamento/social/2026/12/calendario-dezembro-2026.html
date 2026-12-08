@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dezembro com o Trevin · Jogos Bem Feitos</title>
+<style>
+  :root{
+    --bg:#f4f6f5; --card:#fff; --ink:#0d1210; --muted:#6b7570; --line:#e3e8e5;
+    --green:#6DDE00; --green-d:#3f8f00; --blue:#009DFF; --blue-d:#0070b8; --black:#050505;
+    --reel:#009DFF; --carrossel:#6DDE00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(135deg,#050505 0%,#0b1a10 55%,#0a2a3d 100%);color:#fff;text-align:center;padding:28px 16px 22px}
+  header h1{margin:0;font-size:30px;letter-spacing:-.5px}
+  header h1 span{color:var(--green)}
+  header .sub{margin-top:6px;font-size:14px;color:#cfd8d3}
+  header .meta{margin-top:8px;font-size:12px;color:#8fa098}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .stat{background:var(--card);border-radius:8px;border-left:4px solid var(--ink);padding:10px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .stat b{display:block;font-size:24px}
+  .stat small{color:var(--muted);font-size:12px}
+  .stat.reel{border-color:var(--reel)} .stat.carrossel{border-color:var(--carrossel)}
+  .stat.pub{border-color:#1f9d55} .stat.pend{border-color:#c9a400}
+
+  .progress{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .progress .row{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .bar{height:8px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
+
+  .tabs{display:flex;justify-content:center;gap:8px;margin:18px 0}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .tabs button.on{background:var(--black);color:#fff;border-color:var(--black)}
+
+  .panel{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .panel h2{margin:0 0 12px;font-size:20px}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal .dow{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+  .day{min-height:110px;border:1px solid var(--line);border-radius:6px;padding:4px;background:#fff}
+  .day.empty{background:transparent;border:none}
+  .day.has{border:2px solid var(--green)}
+  .day.today{box-shadow:inset 0 0 0 2px var(--blue)}
+  .day .n{font-size:12px;font-weight:600;color:var(--muted)}
+  .day.special .n::after{content:attr(data-note);font-weight:400;font-size:10px;margin-left:4px;color:#b06000}
+  .item{display:block;width:100%;text-align:left;border:none;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:4px;padding:4px 5px;margin-top:4px;font:inherit;font-size:11px;line-height:1.25;cursor:pointer;color:var(--ink)}
+  .item:hover{filter:brightness(.96)}
+  .item .k{font-weight:600}
+  .item.done .k::before{content:"✓ ";color:#1f9d55}
+
+  .profile{display:flex;align-items:center;gap:14px;max-width:500px;margin:0 auto 8px}
+  .avatar{width:64px;height:64px;border-radius:50%;background:var(--black);display:grid;place-items:center;border:3px solid var(--green);color:var(--green);font-weight:800;font-size:13px;text-align:center;line-height:1.1}
+  .profile b{font-size:16px}
+  .profile small{display:block;color:var(--muted);font-size:12px}
+  .ptab{text-align:center;font-size:12px;letter-spacing:1px;font-weight:600;border-top:1px solid var(--line);padding-top:8px;margin:0 auto 4px;max-width:500px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:500px;margin:0 auto}
+  .tile{position:relative;aspect-ratio:3/4;border:none;padding:0;cursor:pointer;overflow:hidden;color:#fff;font:inherit;background:var(--black)}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .tile .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:700;font-size:13px;line-height:1.3}
+  .tile.reel{background:radial-gradient(circle at 30% 20%,#0a3550,#050505 70%)}
+  .tile.carrossel{background:radial-gradient(circle at 70% 20%,#1d3d06,#050505 70%)}
+  .tile .ic{position:absolute;top:6px;right:7px;font-size:13px}
+  .tile .ok{position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;background:#1f9d55;font-size:11px;display:grid;place-items:center}
+  .tile .ft{position:absolute;left:6px;right:6px;bottom:5px;display:flex;justify-content:space-between;font-size:10px;font-weight:600}
+  .tile .ft em{font-style:normal;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.18);border-radius:99px;padding:1px 6px}
+  .tile.old{opacity:.45}
+
+  dialog{border:none;border-radius:12px;max-width:760px;max-height:90vh;width:calc(100% - 32px);padding:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(0,0,0,.5)}
+  .dh{padding:16px 18px;color:#fff;background:var(--black);border-bottom:4px solid var(--c)}
+  .dh small{color:#9fb0a8}
+  .dh h3{margin:4px 0 0;font-size:18px}
+  .db{padding:14px 18px 18px;font-size:14px;line-height:1.5}
+  .db dl{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;margin:0 0 12px}
+  .db dt{color:var(--muted)}
+  .db dd{margin:0}
+  .db .q{background:var(--bg);border-left:3px solid var(--c);padding:8px 10px;border-radius:4px;white-space:pre-line;margin:4px 0 12px}
+  .db .warn{background:#fff6e0;border-left:3px solid #c9a400;padding:8px 10px;border-radius:4px;font-size:13px}
+  .db code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:3px;word-break:break-all}
+  .dtabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px 18px 0;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0}
+  .dtabs button{border:none;background:none;font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
+  .dtabs button.on{color:var(--ink);font-weight:600;border-color:var(--c)}
+  .md h1{font-size:18px;margin:6px 0 10px} .md h2{font-size:16px;margin:18px 0 6px} .md h3{font-size:14px;margin:14px 0 6px}
+  .md p{margin:0 0 10px} .md ul,.md ol{margin:0 0 10px;padding-left:20px}
+  .md table{border-collapse:collapse;margin:0 0 12px;font-size:13px;width:100%}
+  .md td,.md th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+  .md th{background:var(--bg)}
+  .md pre{background:var(--bg);border-left:3px solid var(--c);padding:10px;border-radius:4px;white-space:pre-wrap;font-family:inherit;font-size:14px}
+  .md blockquote{margin:0 0 10px;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted)}
+  .md hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+  .fala p{font-size:16px;line-height:1.6;margin:0 0 12px}
+  .copy{float:right;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
+  .close{float:right;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+
+  @media (max-width:700px){
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .day{min-height:70px}
+    .item{font-size:0;padding:4px}
+    .item .k{font-size:10px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dezembro com o <span>Trevin</span></h1>
+  <div class="sub">Jogos Bem Feitos · Instagram · Dezembro 2026</div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <section class="progress">
+    <div class="row"><b id="progTxt"></b><small style="color:var(--muted)">Clique em qualquer peça para ler o conteúdo completo</small></div>
+    <div class="bar"><i id="progBar"></i></div>
+  </section>
+
+  <nav class="tabs">
+    <button data-view="cal">📅 Calendário</button>
+    <button data-view="grid">▦ Grid do feed</button>
+  </nav>
+
+  <section class="panel" id="view-cal">
+    <h2>📅 Dezembro 2026</h2>
+    <div class="legend">
+      <span style="--c:var(--reel)">Reel</span>
+      <span style="--c:var(--carrossel)">Carrossel</span>
+      <span style="--c:#1f9d55">✓ já publicado</span>
+    </div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="panel" id="view-grid" hidden>
+    <div class="profile">
+      <div class="avatar">Jogos<br>Bem<br>Feitos</div>
+      <div>
+        <b>Jogos Bem Feitos</b>
+        <small><b id="gCount"></b> publicações em dezembro de 2026</small>
+        <small>Mais recente primeiro, como aparece no perfil. As peças apagadas são anteriores a dezembro.</small>
+      </div>
+    </div>
+    <div class="ptab">▦ POSTS</div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<script>
+// Conteúdo completo dos .md de cada peça. Não editar à mão: rodar
+// python planejamento/social/atualizar-calendario.py planejamento/social/2026/12/calendario-dezembro-2026.html
+/*CONTEUDO:INICIO*/
+const CONTEUDO = {
+ "reels/12-12-gerador-ia-teaser": {
+  "fala": "Se você gera vários jogos e deixa tudo no aleatório, pode estar cometendo um erro.\n\nPorque aleatório não significa variedade.\n\nVocê pode gerar 10, 20, 30 jogos e acabar repetindo características muito parecidas entre eles.\n\nÉ por isso que eu não trabalho de um jeito só.\n\nEu tenho cinco estratégias diferentes para montar seus jogos.\n\nPosso buscar equilíbrio estatístico, controlar a repetição de números do último concurso, analisar tendências recentes ou até procurar padrões semelhantes aos que já apareceram em sorteios anteriores.\n\nCada estratégia olha para os números de um jeito diferente.\n\nPorque se você vai fazer vários jogos, faz muito mais sentido dar uma lógica ao conjunto do que simplesmente jogar números aleatórios.\n\nEu sou o Trevin. Me segue pra mais dicas.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"aleatório não é variedade\"\n\nReel 12/12, mesmo formato do reel 27/08 e do reel 04/10: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"Se você gera vários jogos e deixa tudo no aleatório, pode estar cometendo um erro.\"**\n2. **\"Porque aleatório não significa variedade.\"**\n3. **\"Você pode gerar 10, 20, 30 jogos e acabar repetindo características muito parecidas entre eles.\"**\n4. **\"É por isso que eu não trabalho de um jeito só.\"**\n5. **\"Eu tenho cinco estratégias diferentes para montar seus jogos.\"**\n6. **\"Posso buscar equilíbrio estatístico, controlar a repetição de números do último concurso, analisar tendências recentes ou até procurar padrões semelhantes aos que já apareceram em sorteios anteriores.\"**\n7. **\"Cada estratégia olha para os números de um jeito diferente.\"**\n8. **\"Porque se você vai fazer vários jogos, faz muito mais sentido dar uma lógica ao conjunto do que simplesmente jogar números aleatórios.\"**\n9. **\"Eu sou o Trevin. Me segue pra mais dicas.\"**\n\nLer como um áudio único e contínuo (não 9 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois. A Fala 6 (as quatro estratégias citadas em sequência) precisa de uma pausa curta e igual entre cada uma, pois é ela que vai marcar os cortes uniformes da Cena 3 no vídeo.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"Se você gera vários jogos...\" | Cena 1 (jogos aleatórios parecidos) | ~5–6s |\n| 2. \"Porque aleatório não significa...\" | Cena 1, sequência | ~2s |\n| 3. \"Você pode gerar 10, 20, 30...\" | Cena 1, fecho | ~5–6s |\n| 4. \"É por isso que eu não trabalho...\" | Cena 2, início (seletor de estratégia) | ~3s |\n| 5. \"Eu tenho cinco estratégias...\" | Cena 2, fecho | ~3s |\n| 6. \"Posso buscar equilíbrio...\" | Cena 3 (corte rápido das estratégias) | ~9–10s |\n| 7. \"Cada estratégia olha...\" | Cena 4 (jogos lado a lado) | ~3–4s |\n| 8. \"Porque se você vai fazer...\" | Cena 5 (geração em lote organizada) | ~7–8s |\n| 9. \"Eu sou o Trevin. Me segue...\" | Cena 6 (CTA) | ~3s |\n\n*Não apressar a fala pra caber num tempo fixo. Se o áudio real sair mais longo (o total estimado aqui já passa de 40 segundos), é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels de 27/08 e 04/10.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\"\n\nA Fala 9 cita o nome \"Trevin\". A pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels de 24/08, 27/08 e 04/10.\n\n### Ritmo por fala\n\n* **Falas 1 a 3 (hook e problema):** tom direto, quase de alerta amigável, sem soar dramático.\n* **Falas 4 e 5:** tom confiante, virada de \"eis o problema\" pra \"eis a solução\".\n* **Fala 6 (as estratégias em sequência):** ritmo de lista, pausa curta e igual entre cada uma, sem acelerar no final.\n* **Fala 7:** tom explicativo, reforço claro sem soar como aviso legal engessado.\n* **Fala 8:** tom conclusivo, fechando o raciocínio.\n* **Fala 9 (nome + CTA):** tom confiante e convidativo, sem pressa.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos sonoros de interface por cima da narração, em volume bem mais baixo. A voz do Trevin precisa ficar perfeitamente inteligível o tempo todo, pois carrega toda a informação que antes estaria em texto na tela.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `12-12-gerador-ia-teaser.md` já foi escrito considerando esse formato narrado (sem \"Texto:\" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 12/12, \"aleatório não é variedade\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nGerar vários jogos no aleatório puro não é a mesma coisa que ter variedade. Eu tenho cinco estratégias diferentes pra organizar isso, cada uma olha pros números de um jeito.\n\nEssa semana eu explico cada uma aqui no feed. Me segue pra acompanhar.\n```\n\n## Cuidado editorial\n\nReforço obrigatório: estratégias organizam o conjunto de jogos, não preveem nem aumentam chance de prêmio. Evitar qualquer frase que ligue \"gerar mais jogos\" ou \"estratégia\" a \"mais chance de ganhar\".\n",
+  "pauta": "# Reel 12/12: \"aleatório não é variedade\"\n\n| Campo | Valor |\n|---|---|\n| Data | Sáb 12/12 |\n| Rede | Instagram / TikTok |\n| Funil | Meio |\n| Capítulo | 3 – Gerador de IA |\n| Objetivo | Educação / Seguidores |\n| Métrica principal | Salvamentos e retenção até o fim |\n\n**Ideia:** mostrar o problema de gerar vários jogos só no aleatório puro (todos saem parecidos) e apresentar as 5 estratégias do Trevin como a solução, sem entrar no detalhe de cada uma (isso fica pro carrossel de 15/12 e pros reels de 17/12 e 19/12).\n\n**Hook:** \"Se você gera vários jogos e deixa tudo no aleatório, pode estar cometendo um erro.\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `12-12-audio-fala.md` e `12-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–14s, Falas 1 a 3)**\nTela do gerador mostrando vários jogos gerados no aleatório puro, todos com números espalhados de forma parecida entre si, reforçando visualmente o problema da falta de critério.\n\n**Cena 2 (14–20s, Falas 4 e 5)**\nCorte pro seletor de estratégia do Trevin em destaque, as 5 opções aparecendo em lista.\n\n**Cena 3 (20–30s, Fala 6)**\nCorte rápido, uma estratégia por vez, com ícone simples pra cada uma (equilíbrio estatístico, repetição equilibrada, tendência histórica, similaridade histórica).\n\n**Cena 4 (30–34s, Fala 7)**\nJogos gerados por estratégias diferentes lado a lado na tela, com padrões visivelmente distintos entre si.\n\n**Cena 5 (34–42s, Fala 8)**\nTela de geração em lote, vários jogos organizados como um conjunto coerente, não números soltos.\n\n**Cena 6 (42–45s, Fala 9)**\nTrevin em destaque, CTA final.\n\n*Durações estimadas a partir da leitura das falas, ajustar depois de medir o áudio real (mesma lição dos reels anteriores: não acelerar a locução pra caber num tempo fixo).*\n\n## Direção visual\n\nContraste visual entre a Cena 1 (jogos aleatórios parecidos, bagunçados) e as cenas seguintes (organização, critério, cada estratégia com sua própria lógica). Cortes uniformes na Cena 3, reforçando que são opções equivalentes. Deixar claro visualmente que o carrossel da semana vai explicar cada uma.\n\n## Legenda\n\n\"Gerar vários jogos no aleatório puro não é a mesma coisa que ter variedade. Eu tenho cinco estratégias diferentes pra organizar isso, cada uma olha pros números de um jeito. Essa semana eu explico cada uma aqui no feed.\"\n\n**CTA:** Seguir o perfil pra acompanhar as próximas explicações.\n\n**Hashtags:** nenhuma.\n\n## Cuidado editorial\n\nReforço obrigatório: estratégias organizam o conjunto de jogos, não preveem nem aumentam chance de prêmio. Evitar qualquer frase que ligue \"gerar mais jogos\" ou \"estratégia\" a \"mais chance de ganhar\".\n"
+ },
+ "reels/17-12-estrategia-tendencia-historica": {
+  "fala": "Quentes, neutras, atrasadas e frias. Não é chute, é classificação.\n\nA estratégia Tendência Histórica separa as dezenas em quatro grupos, com base na frequência recente delas.\n\nEu monto o jogo numa proporção equilibrada entre esses grupos.\n\nIsso não prevê o próximo sorteio. Mostra só o comportamento até aqui.\n\nTesta essa estratégia. Link na bio.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"Quentes, neutras, atrasadas e frias\"\n\nReel 17/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"Quentes, neutras, atrasadas e frias. Não é chute, é classificação.\"**\n2. **\"A estratégia Tendência Histórica separa as dezenas em quatro grupos, com base na frequência recente delas.\"**\n3. **\"Eu monto o jogo numa proporção equilibrada entre esses grupos.\"**\n4. **\"Isso não prevê o próximo sorteio. Mostra só o comportamento até aqui.\"**\n5. **\"Testa essa estratégia. Link na bio.\"**\n\nLer como um áudio único e contínuo (não 5 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"Quentes, neutras, atrasadas...\" | Cena 1 (hook) | ~4s |\n| 2. \"A estratégia Tendência Histórica...\" | Cena 2 (mapa de calor) | ~5–6s |\n| 3. \"Eu monto o jogo numa proporção...\" | Cena 3 (jogo montado) | ~4s |\n| 4. \"Isso não prevê o próximo sorteio...\" | Cena 4 (reforço) | ~3–4s |\n| 5. \"Testa essa estratégia. Link na bio.\" | Cena 5 (CTA) | ~2–3s |\n\n*Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\" (se o nome for falado em alguma versão)\n\nEsta narração não cita o nome \"Trevin\" em nenhuma fala. Caso alguma versão futura inclua o nome, a pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série.\n\n### Ritmo por fala\n\n* **Fala 1 (hook):** ritmo de lista curta e cadenciada nas quatro palavras (quentes, neutras, atrasadas, frias), fechando com firmeza em \"é classificação\".\n* **Fala 2:** tom explicativo, didático, ritmo pausado.\n* **Fala 3:** tom confiante, de quem está mostrando o resultado do trabalho.\n* **Fala 4:** tom honesto e direto, sem soar como aviso legal engessado.\n* **Fala 5 (CTA):** tom confiante e convidativo, sem pressa.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos sonoros de interface por cima da narração, em volume bem mais baixo. A voz do Trevin precisa ficar perfeitamente inteligível o tempo todo, pois carrega toda a informação que antes estaria em texto na tela.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `17-12-estrategia-tendencia-historica.md` já foi escrito considerando esse formato narrado (sem \"Texto:\" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 17/12, \"Quentes, neutras, atrasadas e frias\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nQuente, atrasada, fria: são só formas de organizar o que já aconteceu, não um palpite sobre o que vai acontecer.\n\nÉ uma das 5 estratégias do gerador. Testa e me conta o que achou, link na bio.\n\n#Lotofácil #Estratégia\n```\n\n## Cuidado editorial\n\nReforçar sempre: classificação de comportamento passado, não previsão de resultado futuro.\n",
+  "pauta": "# Reel 17/12: \"Quentes, neutras, atrasadas e frias\"\n\n| Campo | Valor |\n|---|---|\n| Data | Qui 17/12 |\n| Rede | Instagram / TikTok |\n| Funil | Meio |\n| Capítulo | 3 – Gerador de IA |\n| Objetivo | Educação / Cadastros |\n| Métrica principal | Salvamentos e cliques no link |\n\n**Ideia:** aprofundar a estratégia \"Tendência Histórica\" (a mais visual e fácil de explicar em vídeo), mostrando como ela classifica as dezenas.\n\n**Hook:** \"Quentes, neutras, atrasadas e frias. Não é chute, é classificação.\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `17-12-audio-fala.md` e `17-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–4s)**\nFala 1 (hook) sobre fundo neutro ou com o app fechado, prestes a abrir.\n\n**Cena 2 (4–12s)**\nTela do app mostrando as dezenas coloridas por classificação: quentes (saíram bastante recentemente), neutras, atrasadas, frias, visual limpo tipo mapa de calor, enquanto o Trevin narra a Fala 2.\n\n**Cena 3 (12–16s)**\nFala 3, mostrando o jogo montado com a proporção entre os grupos.\n\n**Cena 4 (16–19s)**\nFala 4, reforço de que é classificação de comportamento passado, não previsão.\n\n**Cena 5 (19–20s)**\nCTA final, Fala 5.\n\n## Direção visual\n\nO mapa de calor das dezenas é o elemento visual central, vale investir num visual bonito e legível aqui, é o momento mais \"prova de inteligência do produto\" do reel. Cores consistentes com a identidade da marca (evitar paleta de cassino/dourado).\n\n## Legenda\n\n\"Quente, atrasada, fria: são só formas de organizar o que já aconteceu, não um palpite sobre o que vai acontecer. É uma das 5 estratégias do gerador, testa e me conta o que achou.\"\n\n**CTA:** Testar essa estratégia.\n\n**Hashtags:** #Lotofácil #Estratégia\n\n## Cuidado editorial\n\nReforçar sempre: classificação de comportamento passado, não previsão de resultado futuro.\n"
+ },
+ "reels/19-12-estrategia-repeticao-equilibrada": {
+  "fala": "Por que repetir dezenas do concurso anterior não é chute.\n\nA Repetição Equilibrada reproduz uma técnica de fechamento real.\n\nEu reaproveito parte das dezenas do último concurso, com cobertura e soma dentro de faixas testadas estatisticamente.\n\nIsso não aumenta a chance de ganhar. O sorteio continua sendo aleatório.\n\nTesta essa estratégia. Link na bio.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"Por que repetir dezenas não é chute\"\n\nReel 19/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"Por que repetir dezenas do concurso anterior não é chute.\"**\n2. **\"A Repetição Equilibrada reproduz uma técnica de fechamento real.\"**\n3. **\"Eu reaproveito parte das dezenas do último concurso, com cobertura e soma dentro de faixas testadas estatisticamente.\"**\n4. **\"Isso não aumenta a chance de ganhar. O sorteio continua sendo aleatório.\"**\n5. **\"Testa essa estratégia. Link na bio.\"**\n\nLer como um áudio único e contínuo (não 5 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"Por que repetir dezenas...\" | Cena 1 (hook) | ~4s |\n| 2. \"A Repetição Equilibrada...\" | Cena 2 (dezenas reaproveitadas) | ~4–5s |\n| 3. \"Eu reaproveito parte das dezenas...\" | Cena 3 (cobertura e soma) | ~5s |\n| 4. \"Isso não aumenta a chance de ganhar...\" | Cena 4 (reforço) | ~3–4s |\n| 5. \"Testa essa estratégia. Link na bio.\" | Cena 5 (CTA) | ~2–3s |\n\n*Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\" (se o nome for falado em alguma versão)\n\nEsta narração não cita o nome \"Trevin\" em nenhuma fala. Caso alguma versão futura inclua o nome, a pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série, mantendo a dupla temática com o reel de 17/12.\n\n### Ritmo por fala\n\n* **Fala 1 (hook):** tom de pergunta retórica, curioso, sem soar didático demais logo de cara.\n* **Fala 2:** tom explicativo, confiante.\n* **Fala 3:** tom técnico mas acessível, ritmo pausado, é a fala mais informativa do vídeo.\n* **Fala 4:** tom honesto e direto, sem soar como aviso legal engessado.\n* **Fala 5 (CTA):** tom confiante e convidativo, sem pressa.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos sonoros de interface por cima da narração, em volume bem mais baixo. A voz do Trevin precisa ficar perfeitamente inteligível o tempo todo, pois carrega toda a informação que antes estaria em texto na tela.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `19-12-estrategia-repeticao-equilibrada.md` já foi escrito considerando esse formato narrado (sem \"Texto:\" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 19/12, \"Por que repetir dezenas não é chute\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nEstratégia não é sobre prever o sorteio. É sobre montar o jogo com lógica em vez de achismo.\n\nTesta essa e me conta se fez sentido pra você, link na bio.\n\n#Lotofácil #Estratégia\n```\n\n## Cuidado editorial\n\nReforço obrigatório: nunca afirmar que a repetição aumenta a chance de acerto.\n",
+  "pauta": "# Reel 19/12: \"Por que repetir dezenas não é chute\"\n\n| Campo | Valor |\n|---|---|\n| Data | Sáb 19/12 |\n| Rede | Instagram / TikTok |\n| Funil | Meio |\n| Capítulo | 3 – Gerador de IA |\n| Objetivo | Educação / Cadastros |\n| Métrica principal | Salvamentos e cliques no link |\n\n**Ideia:** segunda estratégia em destaque, \"Repetição Equilibrada\", mostrando a lógica de fechamento por trás dela.\n\n**Hook:** \"Por que repetir dezenas do concurso anterior não é chute.\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `19-12-audio-fala.md` e `19-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–4s)**\nFala 1 (hook).\n\n**Cena 2 (4–10s)**\nTela do app: dezenas do concurso anterior em destaque, sendo reaproveitadas em parte no novo jogo gerado (visual de \"de 7 a 11 números do último concurso\"), enquanto o Trevin narra a Fala 2.\n\n**Cena 3 (10–15s)**\nFala 3, explicando a cobertura de dezenas e a soma dentro de faixas testadas estatisticamente.\n\n**Cena 4 (15–19s)**\nFala 4, reforço de que isso não aumenta a chance de ganhar.\n\n**Cena 5 (19–20s)**\nCTA final, Fala 5.\n\n## Direção visual\n\nReaproveitar a mesma linguagem visual do reel de Tendência Histórica (17/12), criando uma dupla reconhecível de \"estratégias em destaque\" dentro do capítulo do gerador.\n\n## Legenda\n\n\"Estratégia não é sobre prever o sorteio. É sobre montar o jogo com lógica em vez de achismo. Testa essa e me conta se fez sentido pra você.\"\n\n**CTA:** Testar essa estratégia.\n\n**Hashtags:** #Lotofácil #Estratégia\n\n## Cuidado editorial\n\nReforço obrigatório: nunca afirmar que a repetição aumenta a chance de acerto.\n"
+ },
+ "reels/22-12-agrupe-seus-jogos": {
+  "pauta": "# Reel 22/12: \"Agrupe seus jogos do seu jeito\"\n\n| Campo | Valor |\n|---|---|\n| Data | Ter 22/12 |\n| Rede | Instagram / TikTok |\n| Funil | Fundo |\n| Capítulo | 4 – Agrupamento |\n| Objetivo | Conversão |\n| Métrica principal | Cliques no link / uso do recurso |\n\n**Ideia:** apresentar o recurso de agrupamento de jogos como resposta direta à dor de ter muitos jogos salvos sem critério de uso.\n\n**Hook:** \"80 jogos salvos não é organização. É bagunça com nome bonito.\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `22-12-audio-fala.md` e `22-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–4s)**\nTela de celular rolando uma lista longa de jogos sem nenhuma separação visível, enquanto o Trevin narra a Fala 1 (hook).\n\n**Cena 2 (4–8s)**\nFala 2, apontando que o problema não é a quantidade de jogos.\n\n**Cena 3 (8–15s)**\nCorte para a tela \"Meus Jogos\" com agrupamento: grupos nomeados pelo usuário (ex.: \"Jogos da sorte\", \"Fechamento do mês\", \"Bolão do trabalho\"), jogos organizados dentro de cada um, enquanto o Trevin narra a Fala 3.\n\n**Cena 4 (15–19s)**\nFala 4, reforço de que a extensão organiza os grupos.\n\n**Cena 5 (19–20s)**\nCTA final, Fala 5.\n\n## Direção visual\n\nContraste direto entre \"lista solta\" (cena 1) e \"grupos nomeados\" (cena 3): o nome de cada grupo na tela deve parecer real e específico, não genérico, pra reforçar a ideia de personalização.\n\n## Legenda\n\n\"Quantidade de jogo salvo não resolve nada se você não consegue separar o que é o quê na hora de apostar. Agrupa do seu jeito: por campanha, por estratégia, por grupo de amigos.\"\n\n**CTA:** Agrupar jogos no app.\n\n**Hashtags:** nenhuma.\n",
+  "fala": "80 jogos salvos não é organização. É bagunça com nome bonito.\n\nTer muitos jogos não é o problema. Não ter como separar o que é o quê, é.\n\nEu agrupo do jeito que fizer sentido pra você.\n\nPor campanha, por estratégia, por time.\n\nOrganiza os seus. Link na bio.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"Agrupe seus jogos do seu jeito\"\n\nReel 22/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"80 jogos salvos não é organização. É bagunça com nome bonito.\"**\n2. **\"Ter muitos jogos não é o problema. Não ter como separar o que é o quê, é.\"**\n3. **\"Eu agrupo do jeito que fizer sentido pra você.\"**\n4. **\"Por campanha, por estratégia, por time.\"**\n5. **\"Organiza os seus. Link na bio.\"**\n\nLer como um áudio único e contínuo (não 5 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"80 jogos salvos não é...\" | Cena 1 (lista sem separação) | ~4s |\n| 2. \"Ter muitos jogos não é o problema...\" | Cena 2 (reforço da dor) | ~3–4s |\n| 3. \"Eu agrupo do jeito que fizer sentido...\" | Cena 3, início (tela de grupos) | ~3–4s |\n| 4. \"Por campanha, por estratégia, por time.\" | Cena 3, fim / Cena 4 | ~3s |\n| 5. \"Organiza os seus. Link na bio.\" | Cena 5 (CTA) | ~2–3s |\n\n*Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\" (se o nome for falado em alguma versão)\n\nEsta narração não cita o nome \"Trevin\" em nenhuma fala. Caso alguma versão futura inclua o nome, a pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série.\n\n### Ritmo por fala\n\n* **Fala 1 (hook):** tom direto, quase provocador, com ênfase em \"bagunça com nome bonito\".\n* **Fala 2:** tom de esclarecimento, corrigindo uma ideia comum.\n* **Fala 3:** tom pessoal e confiante, é o Trevin se colocando como solução.\n* **Fala 4:** ritmo de lista curta, pausas iguais entre os três exemplos.\n* **Fala 5 (CTA):** tom confiante e convidativo, sem pressa.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos sonoros de interface por cima da narração, em volume bem mais baixo. A voz do Trevin precisa ficar perfeitamente inteligível o tempo todo, pois carrega toda a informação que antes estaria em texto na tela.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `22-12-agrupe-seus-jogos.md` já foi escrito considerando esse formato narrado (sem \"Texto:\" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 22/12, \"Agrupe seus jogos do seu jeito\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nQuantidade de jogo salvo não resolve nada se você não consegue separar o que é o quê na hora de apostar.\n\nAgrupa do seu jeito: por campanha, por estratégia, por grupo de amigos. Link na bio.\n```\n"
+ },
+ "reels/24-12-gerencie-seu-bolao": {
+  "fala": "Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?\n\nOrganizar bolão em grupo de WhatsApp funciona até dar errado uma vez.\n\nEu organizo os jogadores, os jogos e as apostas do seu bolão num lugar só.\n\nCria seu bolão. Link na bio.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"Quem organiza o bolão do seu grupo hoje?\"\n\nReel 24/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?\"**\n2. **\"Organizar bolão em grupo de WhatsApp funciona até dar errado uma vez.\"**\n3. **\"Eu organizo os jogadores, os jogos e as apostas do seu bolão num lugar só.\"**\n4. **\"Cria seu bolão. Link na bio.\"**\n\nLer como um áudio único e contínuo (não 4 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"Quem organiza o bolão...\" | Cena 1 (WhatsApp caótico) | ~5s |\n| 2. \"Organizar bolão em grupo de WhatsApp...\" | Cena 2 (reforço do problema) | ~3–4s |\n| 3. \"Eu organizo os jogadores, os jogos...\" | Cena 3 (tela de jogadores) | ~5–6s |\n| 4. \"Cria seu bolão. Link na bio.\" | Cena 4/5 (CTA) | ~2–3s |\n\n*Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\" (se o nome for falado em alguma versão)\n\nEsta narração não cita o nome \"Trevin\" em nenhuma fala. Caso alguma versão futura inclua o nome, a pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida nos reels anteriores da série.\n\n### Ritmo por fala\n\n* **Fala 1 (hook):** tom de pergunta direta, quase cutucando o espectador, com leve ironia em \"no braço\".\n* **Fala 2:** tom de identificação, reconhecendo uma situação comum sem soar debochado.\n* **Fala 3:** tom confiante e organizado, ritmo pausado ao listar \"jogadores, jogos e apostas\".\n* **Fala 4 (CTA):** tom confiante e convidativo, sem pressa.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos sonoros de interface por cima da narração, em volume bem mais baixo. A voz do Trevin precisa ficar perfeitamente inteligível o tempo todo, pois carrega toda a informação que antes estaria em texto na tela.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `24-12-gerencie-seu-bolao.md` já foi escrito considerando esse formato narrado (sem \"Texto:\" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 24/12, \"Quem organiza o bolão do seu grupo hoje?\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nBolão de amigo ou de trabalho sempre esbarra na mesma parte: organizar quem tá dentro e o que cada um já resolveu.\n\nIsso sai do grupo de WhatsApp e vai pro lugar certo. Cria seu bolão, link na bio.\n```\n",
+  "pauta": "# Reel 24/12: \"Quem organiza o bolão do seu grupo hoje?\"\n\n| Campo | Valor |\n|---|---|\n| Data | Qui 24/12 |\n| Rede | Instagram / TikTok |\n| Funil | Fundo |\n| Capítulo | 5 – Bolões |\n| Objetivo | Conversão |\n| Métrica principal | Cliques no link / bolões criados |\n\n**Ideia:** abrir o capítulo de bolões mostrando a dor de organizar jogadores e apostas em grupo manualmente (grupo de WhatsApp, planilha, \"quem já pagou\"), puxando pra funcionalidade de jogadores.\n\n**Hook:** \"Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `24-12-audio-fala.md` e `24-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–5s)**\nPrint estilizado de um grupo de WhatsApp caótico: mensagens tipo \"já paguei\", \"quem falta\", \"bora fechar os números\" espalhadas sem ordem, enquanto o Trevin narra a Fala 1 (hook).\n\n**Cena 2 (5–9s)**\nFala 2, nomeando o problema.\n\n**Cena 3 (9–15s)**\nCorte pra tela de \"Jogadores\" do app: participantes cadastrados, jogos vinculados a cada aposta, tudo num só lugar, enquanto o Trevin narra a Fala 3.\n\n**Cena 4 (15–19s)**\nFala 4, reforço.\n\n**Cena 5 (19–20s)**\nCTA final, Fala 5.\n\n## Direção visual\n\nCena 1 precisa parecer genuinamente caótica (várias mensagens sobrepostas, sensação de bagunça) pra criar contraste forte com a cena 3, limpa e organizada.\n\n## Legenda\n\n\"Bolão de amigo ou de trabalho sempre esbarra na mesma parte: organizar quem tá dentro e o que cada um já resolveu. Isso sai do grupo de WhatsApp e vai pro lugar certo.\"\n\n**CTA:** Criar um bolão.\n\n**Hashtags:** nenhuma.\n"
+ },
+ "reels/29-12-fechamento-trevin": {
+  "fala": "Foi isso que eu te mostrei até aqui. Recapitulando.\n\nEu organizo. Eu gero. Eu insiro. Eu resgato. Você decide.\n\nCria sua conta grátis e começa 2027 com tudo isso já rodando.\n",
+  "narracao": "# ÁUDIO: NARRAÇÃO COMPLETA: \"Eu organizo, eu gero, eu insiro, eu resgato\"\n\nReel 29/12, fechamento do mês, mesmo formato narrado dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois montar os clipes de cada cena (que aqui são majoritariamente prints reais já gravados ao longo do mês) já ajustados a esse tempo.\n\n---\n\n## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)\n\n1. **\"Foi isso que eu te mostrei até aqui. Recapitulando.\"**\n2. **\"Eu organizo. Eu gero. Eu insiro. Eu resgato. Você decide.\"**\n3. **\"Cria sua conta grátis e começa 2027 com tudo isso já rodando.\"**\n\nLer como um áudio único e contínuo (não 3 arquivos separados): a Cena 2 (montagem de prints do mês, 3-14s) fica sem fala nova, só com a trilha por cima, então deixar uma pausa deliberadamente mais longa entre a Fala 1 e a Fala 2 no áudio, pra dar espaço a esse trecho silencioso no vídeo.\n\n---\n\n## MAPEAMENTO FALA → CENA (estimativa de duração, ajustar depois de ouvir o áudio real)\n\n| Fala | Cena correspondente | Duração estimada* |\n|---|---|---|\n| 1. \"Foi isso que eu te mostrei...\" | Cena 1 (avatar do Trevin) | ~3s |\n| (pausa, sem fala) | Cena 2 (montagem de prints do mês) | ~11s |\n| 2. \"Eu organizo. Eu gero...\" | Cena 3 (recap falado) | ~4s |\n| 3. \"Cria sua conta grátis...\" | Cena 4 (logo + CTA) | ~2–3s |\n\n*Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série. Como este reel reaproveita clipes já existentes, a duração da Cena 2 é a mais flexível de ajustar.\n\n---\n\n## PRONÚNCIA OBRIGATÓRIA: \"TREVIN\" (se o nome for falado em alguma versão)\n\nEsta narração não cita o nome \"Trevin\" em nenhuma fala. Caso alguma versão futura inclua o nome, a pronúncia correta é **tre-VIN** (força na última sílaba, nunca \"TRÉ-vin\" ou pronúncia em inglês).\n\n---\n\n## VOZ DO TREVIN\n\nPortuguês brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida em todos os reels de setembro, este é o fechamento da série, então a voz precisa soar reconhecível desde a primeira palavra.\n\n### Ritmo por fala\n\n* **Fala 1 (abertura):** tom de quem está prestes a contar uma história já conhecida, confiante e levemente nostálgico.\n* **Fala 2 (recap):** ritmo de lista curta e ritmada, cada \"Eu [verbo].\" com uma pausa igual entre eles, terminando com \"Você decide\" em tom mais suave, quase entregando a palavra ao espectador.\n* **Fala 3 (CTA):** tom confiante e convidativo, com um pouco mais de energia que o CTA dos outros reels, pois é o fechamento do mês inteiro.\n\n**Não usar:** voz humana genérica de narrador, voz infantil, voz de desenho animado, voz robótica caricata, sotaque estrangeiro, pronúncia inglesa, entusiasmo exagerado, fala apressada.\n\n---\n\n## TRILHA E SOM DE INTERFACE\n\nTrilha instrumental (tecnológica, moderna, minimalista) sobe de intensidade na Cena 2 (montagem silenciosa) e volta a ficar discreta assim que a Fala 2 entra, para não competir com a voz do Trevin.\n\n---\n\n## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO\n\nO roteiro em `29-12-fechamento-trevin.md` já foi escrito considerando esse formato narrado, com a Cena 2 marcada como trecho sem fala nova (reaproveitamento de prints do mês). Ao montar o vídeo, usar as durações reais medidas neste áudio, não as estimativas acima.\n",
+  "descricao": "# Descrição da postagem: Reel 29/12, \"Eu organizo, eu gero, eu insiro, eu resgato\"\n\n## Texto pronto (copiar tudo de uma vez)\n\n```\nCinco capítulos, um assistente só cuidando de tudo isso pra você.\n\nCria sua conta grátis e deixa 2027 começar organizado. Link na bio.\n\n#Trevin #JogosBemFeitos\n```\n",
+  "pauta": "# Reel 29/12: \"Eu organizo, eu gero, eu insiro, eu resgato\"\n\n| Campo | Valor |\n|---|---|\n| Data | Ter 29/12 |\n| Rede | Instagram / TikTok |\n| Funil | Fundo |\n| Capítulo | Fechamento |\n| Objetivo | Conversão |\n| Métrica principal | Cadastros |\n\n**Ideia:** fechar a série com o Trevin recapitulando, em 1ª pessoa, os 5 capítulos mostrados desde agosto, amarrando tudo num CTA final de conta grátis.\n\n**Hook:** \"Foi isso que eu te mostrei até aqui. Recapitulando.\"\n\n**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `29-12-audio-fala.md` e `29-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.\n\n## Roteiro (cenas mapeadas às falas)\n\n**Cena 1 (0–3s)**\nAvatar do Trevin em destaque, enquanto ele narra a Fala 1.\n\n**Cena 2 (3–14s)**\nSequência rápida (~2s cada) reaproveitando prints reais já usados no mês: extensão inserindo jogo, extensão identificando prêmio, gerador com as 5 estratégias, tela de agrupamento, tela de jogadores/saldo do bolão. Sem fala nova aqui, só a trilha por cima da montagem (b-roll silencioso entre a Fala 1 e a Fala 2).\n\n**Cena 3 (14–18s)**\nFala 2, o recap falado: \"Eu organizo. Eu gero. Eu insiro. Eu resgato. Você decide.\"\n\n**Cena 4 (18–20s)**\nLogo + CTA forte, Fala 3.\n\n## Direção visual\n\nFunciona como um recap/trailer de encerramento: reaproveitar literalmente os clipes gravados ao longo do mês (27/08, 04/10, 12-19/12, 22/12, 24-26/12) em vez de gravar cenas novas, reforçando que é o fechamento de uma série, não um post avulso.\n\n## Legenda\n\n\"Cinco capítulos, um assistente só cuidando de tudo isso pra você. Cria sua conta grátis e deixa 2027 começar organizado.\"\n\n**CTA:** Criar conta grátis.\n\n**Hashtags:** #Trevin #JogosBemFeitos\n"
+ },
+ "carrossels/06-12-trevin-explica-03": {
+  "pauta": "# Carrossel de 06/12: \"Trevin Explica #03: uma IA prevê os próximos números?\"\n\n| Campo | Valor |\n|---|---|\n| Data | Dom 06/12 |\n| Rede | Instagram |\n| Funil | Meio |\n| Série | Trevin Explica (episódio 3) |\n| Objetivo | Educação / Salvamentos |\n| Métrica principal | Salvamentos |\n\n**Ideia:** terceiro episódio da série. Desmonta a expectativa de que IA \"prevê\" o sorteio e usa isso pra explicar o que o Trevin realmente faz: analisar dados e montar jogos por estratégia, não adivinhar números.\n\n**Nota:** planejado para Ter 08/09, no mesmo dia do reel \"Resgate automático de valores\", que já estava no calendário fechado de setembro. Os dois atrasaram e saíram em dias diferentes: o reel em 04/10 (`../../../10/reels/04-10-extensao-resgate-valores/`) e este carrossel em 06/12.\n\n## Slides (6 páginas)\n\n**Slide 1 — Capa**\n\"Uma IA consegue prever os próximos números da loteria?\" 🤖🍀\n\n**Slide 2**\n\"Resposta curta: não.\nE se alguém prometer isso pra você, desconfie.\"\n\n**Slide 3**\n\"A IA analisa milhares de resultados anteriores e encontra frequência, repetição, distribuição, sequência, padrão histórico.\nMas isso não é o mesmo que saber quais números vão sair.\"\n\n**Slide 4**\n\"Então por que usar IA?\nPrever o próximo sorteio, não dá.\nAnalisar dados pra montar jogo com estratégia, dá.\"\n\n**Slide 5**\n\"É aí que eu entro.\nEu sou o Trevin. 🍀\nAnaliso dados, aplico estratégias, gero combinações e ajudo a organizar seus jogos.\nSó não vou fingir que tenho bola de cristal.\" 🔮\n\n**Slide 6 — CTA**\n\"Tecnologia pra jogar de forma mais organizada.\nNão promessa de ficar milionário.\nSiga o Jogos Bem Feitos e vem aprender comigo.\"\n\n## Direção visual\n\nMesmo formato da série: Trevin pequeno conduzindo a explicação, revelado por nome no slide 5 (não no 6, como nos episódios anteriores, porque aqui a virada acontece uma página antes). Seguir a régua padrão do projeto do slide 2 em diante (frase única, Trevin pequeno, indicador de página, sem logotipo). Ver `prompts/slide1.md` a `slide6.md`.\n\n## Legenda\n\nNão, IA não sabe quais serão os próximos números sorteados.\n\nE o Trevin também não. 😂\n\nO que a tecnologia faz bem é processar dados, analisar histórico e gerar combinações seguindo critérios e estratégias que na mão dariam muito mais trabalho.\n\nEssa é a diferença entre usar tecnologia e vender uma falsa promessa de previsão.\n\nPor aqui vamos falar bastante sobre estatística, probabilidade, estratégia e tecnologia aplicada à loteria.\n\nSe esse assunto te interessa, siga o Jogos Bem Feitos. 🍀\n\n**CTA:** Seguir o perfil.\n\n**Hashtags:** #Trevin #JogosBemFeitos #TrevinExplica\n\n## Cuidado editorial\n\nO carrossel existe justamente pra negar a ideia de previsão por IA, então o texto não pode, em nenhum slide, sugerir que o Trevin \"quase prevê\" ou \"aumenta a chance de acertar\". A mensagem central é: análise de dados e organização, não adivinhação. Ver `contexto/trevin.md` e `contexto/pesquisa-mercado/analise-estrategica.md` sobre risco de claim de IA.\n"
+ },
+ "carrossels/15-12-5-estrategias-do-gerador": {
+  "pauta": "# Carrossel de 15/12: \"As 5 estratégias do gerador, em uma frase cada\"\n\n| Campo | Valor |\n|---|---|\n| Data | Ter 15/12 |\n| Rede | Instagram |\n| Funil | Meio |\n| Capítulo | 3 – Gerador de IA |\n| Objetivo | Educação / Salvamentos |\n| Métrica principal | Salvamentos |\n\n**Ideia:** carrossel de referência com as 5 estratégias do gerador explicadas de forma curta e direta, pensado pra ser salvo e reaproveitado como \"consulta rápida\".\n\n## Slides (7 páginas)\n\n**Slide 1**\n\"As 5 estratégias do gerador, em uma frase cada.\"\n\n**Slide 2**\n\"Aleatório Equilibrado: jogos livres, sem se basear em concursos passados, buscando equilíbrio básico entre pares/ímpares, faixas e soma.\"\n\n**Slide 3**\n\"Equilíbrio Estatístico: você define o perfil (pares/ímpares, primos, consecutivos, soma e média) e o jogo é montado dentro desses critérios.\"\n\n**Slide 4**\n\"Repetição Equilibrada: reproduz uma técnica real de fechamento, repetindo de 7 a 11 números do último concurso.\"\n\n**Slide 5**\n\"Tendência Histórica: classifica as dezenas em quentes, neutras, atrasadas e frias, e monta o jogo numa proporção equilibrada entre elas.\"\n\n**Slide 6**\n\"Similaridade Histórica: analisa os últimos 100 concursos, identifica os padrões estruturais mais recorrentes e distribui os jogos com base neles.\"\n\n**Slide 7**\n\"Nenhuma delas prevê o resultado. Todas te dão um critério em vez de escolher no chute.\"\nCTA: \"Testar as 5, link na bio.\"\n\n## Direção visual\n\nTemplate de \"carta de baralho\": um cartão por estratégia, com nome em destaque e ícone simples. Consistência visual forte pra funcionar como peça de referência/consulta.\n\n## Legenda\n\n\"Guarda esse post: é o resumo das 5 estratégias que você encontra no gerador. Cada uma organiza o jogo com uma lógica diferente, a escolha de qual usar é sua.\"\n\n**CTA:** Testar o gerador.\n\n**Hashtags:** #JogosBemFeitos #Estratégia\n\n## Cuidado editorial\n\nSlide 7 é obrigatório em qualquer peça que liste as estratégias: reforço de que nenhuma prevê ou garante resultado.\n"
+ },
+ "carrossels/26-12-saldo-por-jogador": {
+  "pauta": "# Carrossel de 26/12: \"Quem já pagou. Quem ainda deve.\"\n\n| Campo | Valor |\n|---|---|\n| Data | Sáb 26/12 |\n| Rede | Instagram |\n| Funil | Fundo |\n| Capítulo | 5 – Bolões |\n| Objetivo | Cadastros |\n| Métrica principal | Cliques e cadastros |\n\n**Ideia:** aprofundar o recurso de jogadores/saldo mostrado no reel de 24/12, detalhando como o controle de valores por participante funciona.\n\n## Slides (5 páginas)\n\n**Slide 1**\n\"Quem já pagou. Quem ainda deve. Sem grupo de WhatsApp pra isso.\"\n\n**Slide 2**\nPrint: tela de \"Jogadores\" com a lista de participantes do bolão, cada um com seu saldo.\n\n**Slide 3**\n\"Cada jogador tem um saldo próprio, vinculado às apostas que entrou.\"\n\n**Slide 4**\n\"Convite por e-mail, controle de quem tá dentro de qual aposta, e o saldo sempre visível pra quem organiza.\"\n\n**Slide 5**\n\"O bolão sai da cabeça de uma pessoa só e vai pro lugar certo.\"\nCTA: \"Criar um bolão, link na bio.\"\n\n## Direção visual\n\nPrint real da tela de jogadores é o elemento central: mostrar nomes fictícios genéricos (não usar dados reais de usuário) e valores de exemplo simples, sem parecer promessa de ganho (usar valores de contribuição, não de prêmio).\n\n## Legenda\n\n\"Todo bolão de amigo ou de trabalho tem aquele momento de 'quem já pagou mesmo?'. Isso fica registrado, com saldo por jogador, sem depender da memória de ninguém.\"\n\n**CTA:** Criar um bolão.\n\n**Hashtags:** #JogosBemFeitos\n\n## Cuidado editorial\n\nUsar valores de exemplo como contribuição/rateio do bolão (ex.: cota de cada jogador), nunca como estimativa de prêmio, evitando qualquer leitura de promessa financeira.\n"
+ },
+ "carrossels/29-12-trevin-explica-04": {
+  "pauta": "# Carrossel de 29/12: \"Trevin Explica #04: número repetido pode sair de novo?\"\n\n| Campo | Valor |\n|---|---|\n| Data | Ter 29/12 |\n| Rede | Instagram |\n| Funil | Meio |\n| Série | Trevin Explica (episódio 4) |\n| Objetivo | Educação / Salvamentos |\n| Métrica principal | Salvamentos |\n\n**Ideia:** quarto episódio da série. Usa a Lotofácil (15 de 25 dezenas sorteadas) pra mostrar por que repetição entre concursos consecutivos é normal, e não um número \"descansando\".\n\n**Nota:** postado no mesmo dia do reel \"Trevin resume o mês\" (`../../reels/29-12-fechamento-trevin/`), que já estava no calendário fechado de setembro. Os dois convivem no mesmo dia por decisão do usuário.\n\n## Slides (6 páginas)\n\n**Slide 1 — Capa**\n\"'Esse número saiu no último concurso. Não vou colocar de novo.'\nSerá que faz sentido?\" 👀\n\n**Slide 2**\n\"Na Lotofácil são sorteadas 15 dezenas de um total de 25.\nSobreposição entre um concurso e outro é praticamente garantida.\"\n\n**Slide 3**\n\"Ver várias dezenas do concurso anterior repetindo é normal.\nNão existe uma regra de 'já saiu, agora precisa descansar'.\" 😂\n\n**Slide 4**\n\"Outro erro comum: excluir automaticamente tudo que acabou de sair.\nO sorteio seguinte não sabe o que saiu no anterior.\"\n\n**Slide 5**\n\"Mas analisar repetição pode ser interessante.\nDá pra observar o histórico e montar jogos com diferentes quantidades de dezenas repetidas do concurso anterior.\nIsso é estratégia de composição, não garantia de resultado.\"\n\n**Slide 6 — CTA**\n\"Quer aprender a olhar pros seus jogos de outro jeito?\nSiga o Jogos Bem Feitos.\n🍀 Trevin explica. Você decide como jogar.\"\n\n## Direção visual\n\nMesmo formato da série: Trevin pequeno conduzindo a explicação, nome revelado no slide 6. Seguir a régua padrão do projeto do slide 2 em diante (frase única, Trevin pequeno, indicador de página, sem logotipo, sem dezenas numéricas soltas na tela, exceto os números \"15\" e \"25\" quando fizerem parte direta da frase do slide 2). Ver `prompts/slide1.md` a `slide6.md`.\n\n## Legenda\n\n\"Já saiu, então agora não sai.\" Cuidado com essa lógica.\n\nPrincipalmente na Lotofácil, onde 15 das 25 dezenas são sorteadas a cada concurso, é natural ter bastante repetição entre resultados consecutivos.\n\nIsso não quer dizer que uma quantidade específica de repetições precise acontecer no próximo concurso.\n\nQuer dizer só que repetição faz parte do jogo.\n\nPor aqui a gente vai analisar bem mais desses padrões.\n\nSiga o Jogos Bem Feitos pra acompanhar.\n\n**CTA:** Seguir o perfil.\n\n**Hashtags:** #Trevin #JogosBemFeitos #TrevinExplica #Lotofacil\n\n## Cuidado editorial\n\nFrisar que a estratégia de composição (montar jogos com X dezenas repetidas) é sobre organização e distribuição, não uma fórmula de acerto. Não afirmar nem sugerir uma quantidade \"ideal\" de repetições a seguir. Ver `contexto/produto.md` e `contexto/trevin.md`.\n"
+ }
+};
+/*CONTEUDO:FIM*/
+
+const BASE = "planejamento/social/2026/";
+const IMG_ROOT = "../../../../gerados/social/2026/";
+
+// Peças de dezembro. Fonte: arquivos .md de cada peça em planejamento/social/2026/12/
+const POSTS = [
+  { d:6,  wd:"Dom", tipo:"carrossel", pub:true,
+    titulo:"Trevin Explica #03: uma IA prevê os próximos números?",
+    capa:"Uma IA consegue prever os próximos números da loteria?",
+    img:"12/carrossels/06-12-trevin-explica-03/slide1.jpg",
+    funil:"Meio", cap:"Trevin Explica (avulso)", obj:"Educação / Salvamentos", cta:"Seguir o perfil",
+    legenda:"Não, IA não sabe quais serão os próximos números sorteados.\n\nE o Trevin também não. 😂\n\nO que a tecnologia faz bem é processar dados, analisar histórico e gerar combinações seguindo critérios e estratégias que na mão dariam muito mais trabalho.\n\nEssa é a diferença entre usar tecnologia e vender uma falsa promessa de previsão.\n\nPor aqui vamos falar bastante sobre estatística, probabilidade, estratégia e tecnologia aplicada à loteria.\n\nSe esse assunto te interessa, siga o Jogos Bem Feitos. 🍀",
+    tags:"#Trevin #JogosBemFeitos #TrevinExplica",
+    nota:"Era 08/09. Publicado em 06/12.",
+    arq:"12/carrossels/06-12-trevin-explica-03/06-12-trevin-explica-03.md" },
+  { d:12, wd:"Sáb", tipo:"reel",
+    titulo:"Aleatório não é variedade (teaser do gerador)",
+    capa:"Se você gera vários jogos e deixa tudo no aleatório, pode estar cometendo um erro.",
+    funil:"Meio", cap:"3 · Gerador de IA", obj:"Educação / Seguidores", cta:"Seguir o perfil pra acompanhar as próximas explicações",
+    legenda:"Gerar vários jogos no aleatório puro não é a mesma coisa que ter variedade. Eu tenho cinco estratégias diferentes pra organizar isso, cada uma olha pros números de um jeito. Essa semana eu explico cada uma aqui no feed.",
+    tags:"nenhuma",
+    arq:"12/reels/12-12-gerador-ia-teaser/12-12-gerador-ia-teaser.md" },
+  { d:15, wd:"Ter", tipo:"carrossel",
+    titulo:"As 5 estratégias do gerador, em uma frase cada",
+    capa:"As 5 estratégias do gerador, em uma frase cada.",
+    funil:"Meio", cap:"3 · Gerador de IA", obj:"Educação / Salvamentos", cta:"Testar o gerador",
+    legenda:"Guarda esse post: é o resumo das 5 estratégias que você encontra no gerador. Cada uma organiza o jogo com uma lógica diferente, a escolha de qual usar é sua.",
+    tags:"#JogosBemFeitos #Estratégia",
+    arq:"12/carrossels/15-12-5-estrategias-do-gerador/15-12-5-estrategias-do-gerador.md" },
+  { d:17, wd:"Qui", tipo:"reel",
+    titulo:"Quentes, neutras, atrasadas e frias",
+    capa:"Quentes, neutras, atrasadas e frias. Não é chute, é classificação.",
+    funil:"Meio", cap:"3 · Gerador de IA", obj:"Educação / Cadastros", cta:"Testar essa estratégia",
+    legenda:"Quente, atrasada, fria: são só formas de organizar o que já aconteceu, não um palpite sobre o que vai acontecer. É uma das 5 estratégias do gerador, testa e me conta o que achou.",
+    tags:"#Lotofácil #Estratégia",
+    arq:"12/reels/17-12-estrategia-tendencia-historica/17-12-estrategia-tendencia-historica.md" },
+  { d:19, wd:"Sáb", tipo:"reel",
+    titulo:"Por que repetir dezenas não é chute",
+    capa:"Por que repetir dezenas do concurso anterior não é chute.",
+    funil:"Meio", cap:"3 · Gerador de IA", obj:"Educação / Cadastros", cta:"Testar essa estratégia",
+    legenda:"Estratégia não é sobre prever o sorteio. É sobre montar o jogo com lógica em vez de achismo. Testa essa e me conta se fez sentido pra você.",
+    tags:"#Lotofácil #Estratégia",
+    arq:"12/reels/19-12-estrategia-repeticao-equilibrada/19-12-estrategia-repeticao-equilibrada.md" },
+  { d:22, wd:"Ter", tipo:"reel",
+    titulo:"Agrupe seus jogos do seu jeito",
+    capa:"80 jogos salvos não é organização. É bagunça com nome bonito.",
+    funil:"Fundo", cap:"4 · Agrupamento", obj:"Conversão", cta:"Agrupar jogos no app",
+    legenda:"Quantidade de jogo salvo não resolve nada se você não consegue separar o que é o quê na hora de apostar. Agrupa do seu jeito: por campanha, por estratégia, por grupo de amigos.",
+    tags:"nenhuma",
+    arq:"12/reels/22-12-agrupe-seus-jogos/22-12-agrupe-seus-jogos.md" },
+  { d:24, wd:"Qui", tipo:"reel",
+    titulo:"Quem organiza o bolão do seu grupo hoje?",
+    capa:"Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?",
+    funil:"Fundo", cap:"5 · Bolões", obj:"Conversão", cta:"Criar um bolão",
+    legenda:"Bolão de amigo ou de trabalho sempre esbarra na mesma parte: organizar quem tá dentro e o que cada um já resolveu. Isso sai do grupo de WhatsApp e vai pro lugar certo.",
+    tags:"nenhuma",
+    aviso:"Cai na véspera de Natal. Avaliar se vale trocar de dia.",
+    arq:"12/reels/24-12-gerencie-seu-bolao/24-12-gerencie-seu-bolao.md" },
+  { d:26, wd:"Sáb", tipo:"carrossel",
+    titulo:"Quem já pagou. Quem ainda deve.",
+    capa:"Quem já pagou. Quem ainda deve. Sem grupo de WhatsApp pra isso.",
+    funil:"Fundo", cap:"5 · Bolões", obj:"Cadastros", cta:"Criar um bolão",
+    legenda:"Todo bolão de amigo ou de trabalho tem aquele momento de 'quem já pagou mesmo?'. Isso fica registrado, com saldo por jogador, sem depender da memória de ninguém.",
+    tags:"#JogosBemFeitos",
+    arq:"12/carrossels/26-12-saldo-por-jogador/26-12-saldo-por-jogador.md" },
+  { d:29, wd:"Ter", tipo:"reel",
+    titulo:"Eu organizo, eu gero, eu insiro, eu resgato",
+    capa:"Foi isso que eu te mostrei até aqui. Recapitulando.",
+    funil:"Fundo", cap:"Fechamento", obj:"Conversão", cta:"Criar conta grátis",
+    legenda:"Cinco capítulos, um assistente só cuidando de tudo isso pra você. Cria sua conta grátis e deixa 2027 começar organizado.",
+    tags:"#Trevin #JogosBemFeitos",
+    arq:"12/reels/29-12-fechamento-trevin/29-12-fechamento-trevin.md" },
+  { d:29, wd:"Ter", tipo:"carrossel",
+    titulo:"Trevin Explica #04: número repetido pode sair de novo?",
+    capa:"Esse número saiu no último concurso. Não vou colocar de novo.",
+    funil:"Meio", cap:"Trevin Explica (avulso)", obj:"Educação / Salvamentos", cta:"Seguir o perfil",
+    legenda:"\"Já saiu, então agora não sai.\" Cuidado com essa lógica.\n\nPrincipalmente na Lotofácil, onde 15 das 25 dezenas são sorteadas a cada concurso, é natural ter bastante repetição entre resultados consecutivos.\n\nIsso não quer dizer que uma quantidade específica de repetições precise acontecer no próximo concurso.\n\nQuer dizer só que repetição faz parte do jogo.\n\nPor aqui a gente vai analisar bem mais desses padrões.\n\nSiga o Jogos Bem Feitos pra acompanhar.",
+    tags:"#Trevin #JogosBemFeitos #TrevinExplica",
+    arq:"12/carrossels/29-12-trevin-explica-04/29-12-trevin-explica-04.md" },
+];
+
+// Publicações anteriores, só para o grid mostrar como o perfil fica (mais recente primeiro).
+const OLD = [
+  { data:"04/10", tipo:"reel",      capa:"Você lembra de resgatar TODOS os seus prêmios?" },
+  { data:"01/09", tipo:"carrossel", capa:"Qual desses jogos tem mais chance de sair na Mega-Sena?" },
+  { data:"30/08", tipo:"carrossel", capa:"Número atrasado vem com mais força?" },
+  { data:"29/08", tipo:"carrossel", capa:"Você nem precisa abrir o Jogos Bem Feitos pra montar um jogo novo" },
+  { data:"28/08", tipo:"carrossel", capa:"Gero. Monto. Insiro. Analiso." },
+  { data:"27/08", tipo:"reel",      capa:"30 jogos. Um por um. Ou não." },
+  { data:"24/08", tipo:"reel",      capa:"Eu sou o Trevin." },
+];
+
+const SPECIAL = { 24:"Véspera de Natal", 25:"Natal", 31:"Mega da Virada" };
+const TODAY = new Date(); // marca o dia de hoje se estiver em dezembro/2026
+const color = t => t === "reel" ? "var(--reel)" : "var(--carrossel)";
+const icon  = t => t === "reel" ? "▶" : "⧉";
+const nome  = t => t === "reel" ? "Reel" : "Carrossel";
+const dd    = n => String(n).padStart(2,"0");
+const esc   = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// Topo
+const nReel = POSTS.filter(p => p.tipo === "reel").length;
+const nPub = POSTS.filter(p => p.pub).length;
+document.getElementById("meta").textContent = `${POSTS.length} peças no feed · cadência ter/qui/sáb · série que começou em agosto e fecha em 29/12`;
+document.getElementById("stats").innerHTML = [
+  ["", POSTS.length, "Todas"], ["reel", nReel, "▶ Reels"], ["carrossel", POSTS.length - nReel, "⧉ Carrosséis"],
+  ["pub", nPub, "✓ Publicadas"], ["pend", POSTS.length - nPub, "Agendar"]
+].map(([c,n,l]) => `<div class="stat ${c}"><b>${n}</b><small>${l}</small></div>`).join("");
+document.getElementById("progTxt").textContent = `✓ ${nPub} de ${POSTS.length} publicadas`;
+document.getElementById("progBar").style.width = (nPub / POSTS.length * 100) + "%";
+
+// Calendário (1º de dezembro de 2026 é terça)
+const first = new Date(2026, 11, 1).getDay();
+let html = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(d => `<div class="dow">${d}</div>`).join("");
+for (let i = 0; i < first; i++) html += `<div class="day empty"></div>`;
+for (let d = 1; d <= 31; d++) {
+  const items = POSTS.map((p,i) => [p,i]).filter(([p]) => p.d === d);
+  const isToday = TODAY.getFullYear() === 2026 && TODAY.getMonth() === 11 && TODAY.getDate() === d;
+  const cls = ["day", items.length ? "has" : "", isToday ? "today" : "", SPECIAL[d] ? "special" : ""].join(" ");
+  html += `<div class="${cls}" ${SPECIAL[d] ? `data-note="${SPECIAL[d]}"` : ""}><div class="n" ${SPECIAL[d] ? `data-note="${SPECIAL[d]}"` : ""}>${d}</div>` +
+    items.map(([p,i]) => `<button class="item ${p.pub ? "done" : ""}" style="--c:${color(p.tipo)}" data-i="${i}"><span class="k">${nome(p.tipo)}:</span> ${esc(p.titulo)}</button>`).join("") +
+    `</div>`;
+}
+document.getElementById("cal").innerHTML = html;
+
+// Grid do feed
+const ordered = POSTS.map((p,i) => [p,i]).sort((a,b) => b[0].d - a[0].d || b[1] - a[1]);
+document.getElementById("gCount").textContent = POSTS.length;
+document.getElementById("grid").innerHTML =
+  ordered.map(([p,i]) => `<button class="tile ${p.tipo}" data-i="${i}">
+      ${p.img ? `<img src="${IMG_ROOT}${p.img}" alt="" onerror="this.remove()">` : ""}
+      ${p.img ? "" : `<span class="txt">${esc(p.capa)}</span>`}
+      ${p.pub ? `<span class="ok">✓</span>` : ""}<span class="ic">${icon(p.tipo)}</span>
+      <span class="ft"><span>${dd(p.d)}/12</span><em>${esc(p.cta)}</em></span>
+    </button>`).join("") +
+  OLD.map(p => `<div class="tile ${p.tipo} old"><span class="txt">${esc(p.capa)}</span><span class="ok">✓</span><span class="ic">${icon(p.tipo)}</span><span class="ft"><span>${p.data}</span></span></div>`).join("");
+
+// Mini renderizador de markdown (só o que as pautas usam)
+function inline(t){
+  return esc(t).replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>");
+}
+function md(src){
+  const L = src.replace(/\r/g, "").split("\n"); let out = "", i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^```/.test(l)) { let b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out += `<pre>${esc(b.join("\n"))}</pre>`; continue; }
+    if (/^\s*\|/.test(l)) { let rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
+      rows = rows.filter(r => !/^\s*\|[\s|:-]+\|\s*$/.test(r)).map(r => r.trim().replace(/^\||\|$/g, "").split("|"));
+      out += "<table>" + rows.map((r,k) => "<tr>" + r.map(c => k ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join("") + "</tr>").join("") + "</table>"; continue; }
+    const h = l.match(/^(#{1,4})\s+(.*)/); if (h) { const n = Math.min(h[1].length, 3); out += `<h${n}>${inline(h[2])}</h${n}>`; i++; continue; }
+    if (/^(-{3,}|\*{3,})\s*$/.test(l)) { out += "<hr>"; i++; continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) { const ol = /^\s*\d+\./.test(l); let it = [];
+      while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])) it.push(L[i++].replace(/^\s*([-*]|\d+\.)\s+/, ""));
+      out += (ol ? "<ol>" : "<ul>") + it.map(x => `<li>${inline(x)}</li>`).join("") + (ol ? "</ol>" : "</ul>"); continue; }
+    if (/^>\s?/.test(l)) { let b = []; while (i < L.length && /^>\s?/.test(L[i])) b.push(L[i++].replace(/^>\s?/, "")); out += `<blockquote>${b.map(inline).join("<br>")}</blockquote>`; continue; }
+    if (!l.trim()) { i++; continue; }
+    let b = []; while (i < L.length && L[i].trim() && !/^(```|#{1,4}\s|\s*\||>|\s*([-*]|\d+\.)\s)/.test(L[i])) b.push(L[i++]);
+    if (!b.length) b.push(L[i++]);
+    out += `<p>${b.map(inline).join("<br>")}</p>`;
+  }
+  return out;
+}
+
+// Detalhe da peça
+const dlg = document.getElementById("dlg");
+function resumo(p){
+  return `${p.aviso ? `<div class="warn">⚠ ${esc(p.aviso)}</div><br>` : ""}
+      <dl>
+        <dt>Funil</dt><dd>${esc(p.funil)}</dd>
+        <dt>Capítulo</dt><dd>${esc(p.cap)}</dd>
+        <dt>Objetivo</dt><dd>${esc(p.obj)}</dd>
+        <dt>CTA</dt><dd>${esc(p.cta)}</dd>
+        <dt>Hashtags</dt><dd>${esc(p.tags)}</dd>
+        ${p.nota ? `<dt>Nota</dt><dd>${esc(p.nota)}</dd>` : ""}
+      </dl>
+      <b>${p.tipo === "reel" ? "Hook" : "Capa"}</b>
+      <div class="q">${esc(p.capa)}</div>
+      <b>Legenda</b>
+      <div class="q">${esc(p.legenda)}</div>
+      <small style="color:var(--muted)">Pauta completa: <code>${BASE}${p.arq}</code></small>`;
+}
+function abrir(i){
+  const p = POSTS[i];
+  const pasta = p.arq.split("/").slice(1, 3).join("/");
+  const c = CONTEUDO[pasta] || {};
+  const abas = [["resumo", "Resumo", () => resumo(p)]];
+  if (c.fala) abas.push(["fala", "🎙 Fala do Trevin", () => `<button class="copy" data-copy="fala">Copiar</button><div class="fala">${c.fala.trim().split(/\n\s*\n/).map(x => `<p>${inline(x).replace(/\n/g, "<br>")}</p>`).join("")}</div>`]);
+  if (c.pauta) abas.push(["pauta", p.tipo === "reel" ? "🎬 Roteiro" : "⧉ Slides e pauta", () => `<div class="md">${md(c.pauta)}</div>`]);
+  if (c.narracao) abas.push(["narracao", "Narração (direção de voz)", () => `<div class="md">${md(c.narracao)}</div>`]);
+  if (c.descricao) abas.push(["descricao", "Descrição da postagem", () => `<div class="md">${md(c.descricao)}</div>`]);
+  dlg.innerHTML = `<div class="dh" style="--c:${color(p.tipo)}">
+      <button class="close" aria-label="Fechar">×</button>
+      <small>${p.wd} ${dd(p.d)}/12 · ${nome(p.tipo)} · ${p.pub ? "✓ publicado" : "a publicar"}</small>
+      <h3>${esc(p.titulo)}</h3>
+    </div>
+    <div class="dtabs" style="--c:${color(p.tipo)}">${abas.map(([k,t]) => `<button data-tab="${k}">${t}</button>`).join("")}</div>
+    <div class="db" style="--c:${color(p.tipo)}"></div>`;
+  const body = dlg.querySelector(".db");
+  const show = k => {
+    const a = abas.find(x => x[0] === k) || abas[0];
+    body.innerHTML = a[2]();
+    dlg.querySelectorAll(".dtabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === a[0]));
+    const cp = body.querySelector("[data-copy]");
+    if (cp) cp.onclick = () => navigator.clipboard.writeText(c[cp.dataset.copy].trim()).then(() => cp.textContent = "Copiado ✓");
+    body.scrollTop = 0;
+  };
+  dlg.querySelectorAll(".dtabs button").forEach(b => b.onclick = () => show(b.dataset.tab));
+  dlg.querySelector(".close").onclick = () => dlg.close();
+  show(c.fala ? "fala" : (c.pauta ? "pauta" : "resumo"));
+  dlg.showModal();
+}
+document.addEventListener("click", e => {
+  const b = !dlg.contains(e.target) && e.target.closest("[data-i]");
+  if (b) abrir(+b.dataset.i);
+  if (e.target === dlg) dlg.close();
+});
+
+// Abas (lembra a escolha na URL: ?view=grid)
+function view(v){
+  document.getElementById("view-cal").hidden = v !== "cal";
+  document.getElementById("view-grid").hidden = v !== "grid";
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  const u = new URL(location.href); u.searchParams.set("view", v); history.replaceState(null, "", u);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => view(b.dataset.view));
+view(new URLSearchParams(location.search).get("view") === "grid" ? "grid" : "cal");
+</script>
+</body>
+</html>
