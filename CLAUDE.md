@@ -32,6 +32,16 @@ O **slide 1** é a capa: pode ter título + texto secundário menor, Trevin em d
 
 Ao escrever o prompt, listar explicitamente "esta imagem tem SOMENTE N elementos" e depois repetir a lista de proibições relevantes logo abaixo do conteúdo (não só numa seção genérica distante) — isso reduz a chance da IA de imagem "aproveitar" palavras do resto do documento.
 
+## Produção de vídeo (Instagram Reels e Google Labs Flow)
+
+Antes de gerar qualquer roteiro de cena ou prompt de vídeo para Instagram Reels/TikTok, consultar obrigatoriamente a pasta `cerebro/`:
+
+- `cerebro/README.md`: índice e regras gerais da produção de vídeos.
+- `cerebro/personagens/trevin.md`: anatomia canônica 3D do Trevin (baseada nas imagens em `imagens/`), expressões digitais, *Voice Lock* (pronúncia **tre-VIN**) e *Locked Identity Block* em inglês para Google Labs Flow.
+- `cerebro/cenarios-e-ativos.md`: catálogo oficial de `imagens/` (incluindo o cenário 9:16 `ambiente.png` e o aviso de que `imagens/trevin.png` é o logotipo da marca, não o mascote).
+- `cerebro/padrao-google-labs-flow.md`: fluxo de *Ingredients*, *Frames to Video*, estrutura fixa de prompt em 5 blocos e templates prontos.
+- `cerebro/regras-editoriais-e-compliance.md`: compliance e fila de Reels planejados.
+
 ## Memória
 
 Este projeto usa memória persistente entre conversas (`~/.claude/projects/.../memory/`). Antes de assumir que algo aprendido numa conversa anterior ainda é válido, verificar o estado atual dos arquivos/código — a memória pode estar desatualizada.

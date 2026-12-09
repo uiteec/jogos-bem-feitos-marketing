@@ -6,6 +6,13 @@ Feitos**: social media, AdSense/Ads e demais frentes.
 ## Estrutura
 
 ```
+cerebro/            Cérebro de produção de vídeos (Google Labs Flow): padrões fixos, personagens, cenários e compliance
+  README.md          Índice e regras de ouro para vídeos (Reels/TikTok)
+  personagens/       Fichas de personagens e Character Locks (ex.: trevin.md)
+  cenarios-e-ativos.md           Catálogo de imagens/, cenários fixos, paleta e áudio
+  padrao-google-labs-flow.md     Playbook e templates prontos para Google Labs Flow (Veo)
+  regras-editoriais-e-compliance.md  Compliance, verdades do produto e fila de Reels
+
 contexto/           Material de referência sobre o produto e o mercado (base para qualquer peça de marketing)
   produto.md         Visão geral do produto (features, planos, roadmap)
   site.md            Conteúdo extraído do site institucional (copy, planos, CTAs)
@@ -27,6 +34,7 @@ planejamento/
 
 ## Como usar
 
+- Antes de criar qualquer vídeo ou prompt de Reel no Google Labs Flow, consultar `cerebro/README.md` (personagens, cenários, ativos de `imagens/` e padrões de geração).
 - Antes de criar qualquer peça (post, campanha, copy), consultar `contexto/produto.md`
   para garantir que a mensagem está alinhada com o que o produto realmente entrega.
 - **Regra de ouro**: todo conteúdo deve girar em torno do **Trevin** (a IA/mascote do
