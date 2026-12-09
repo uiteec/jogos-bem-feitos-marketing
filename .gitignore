@@ -1,0 +1,12 @@
+# Variáveis de ambiente locais (nunca versionar chaves)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependências e builds
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -28,6 +28,12 @@ Antes de criar qualquer roteiro, cena ou prompt de vídeo, consulte os arquivos 
 4. **Telas de produto reais não são inventadas por IA.** Para cenas de app, gerador, agrupamento, bolão ou extensão na Caixa, use captura real de tela (ou *Frames to Video* a partir de print real). Deixe o Google Labs Flow focado no Trevin, nas transições cinematográficas e nos b-rolls contextuais.
 5. **Compliance inegociável:** nunca prometer prêmio, enriquecimento, previsão de sorteio ou aumento de chance de ganhar. Sempre deixar claro que a IA organiza e aplica critérios estatísticos, mas o sorteio continua aleatório.
 
+## Ferramentas e MCPs instalados no ambiente
+
+- **Skills oficiais do Remotion (`remotion-dev/skills`):** instaladas em `.agents/skills/` (transições, legendas, efeitos, áudio, timing e renderização `.mp4` em 9:16).
+- **FFmpeg 8.0 + MCP Server (`ffmpeg-mcp` / `ffmpeg-mcp-studio`):** configurado em `C:\Users\usertqi\.gemini\config\mcp_config.json` para acabamento profissional de Reels (cortes, composição de timeline, ducking de trilha sonora, legendas, normalização de áudio e overlay do logotipo).
+- **Geração de vídeo com Veo (oficial):** via plugin **Gemini API** no Antigravity Marketplace ou uso direto no **Google Labs Flow** com os prompts gerados por este cérebro.
+
 ## Como evoluir este cérebro
 
 Sempre que surgir um novo personagem secundário, um novo cenário recorrente, um padrão de câmera validado ou um aprendizado prático de geração no Google Labs Flow:

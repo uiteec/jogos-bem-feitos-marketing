@@ -68,11 +68,16 @@ Como o Trevin não tem boca, toda a expressividade em vídeo vem da **forma dos 
 
 Usar exatamente esta especificação tanto em ferramentas de TTS/dublagem (Modo Híbrido) quanto no bloco de áudio do Google Labs Flow / Veo 3 (Modo Nativo):
 
-- **Idioma:** Português brasileiro (pt-BR), sotaque brasileiro neutro e natural.
-- **Timbre:** voz masculina jovem-adulta brasileira com assinatura de **assistente de IA carismático**. Deve ter uma textura limpa e levemente sintética/tecnológica perceptível, porém natural e agradável (nunca robô metálico caricato, nunca locutor genérico de comercial, nunca voz infantil ou de desenho animado).
-- **Ritmo:** pausado, claro, articulado e confiante. **Nunca apressar a fala** para caber em 6 ou 8 segundos; prefira dividir a frase em dois clipes a acelerar a dicção.
+- **Referência oficial no ElevenLabs:**
+  - **Voz:** `Marcus - Bright, Upbeat and Clear` (Voice ID: `y0s2ExEMuum3muUnA6Zd`)
+  - **Modelo:** `Eleven v4` (`eleven_v4`)
+  - **Estabilidade:** `50%`
+  - **Similaridade:** `43%`
+- **Idioma:** Português brasileiro (pt-BR), dicção limpa e cristalina.
+- **Timbre:** voz masculina jovem-adulta **clara, aberta e energética na medida certa** (*bright, upbeat and clear*), com carisma de assistente de IA simpático e confiante (nunca grave/pesada demais, nunca robô metálico caricato, nunca voz infantil).
+- **Ritmo:** vivo, articulado e natural, sem arrastar mas sem atropelar as palavras.
 - **Pronúncia fixa:** `Trevin` = **tre-VIN** (força na sílaba final "VIN").
-- **Proibições de voz:** entusiasmo artificial de vendedor, gritaria, sotaque estrangeiro, pronúncia inglesa do nome, risadas artificiais ou efeito vocoder exagerado.
+- **Proibições de voz:** gritaria, entusiasmo exagerado de vendedor, voz arrastada/sonolenta ou efeito robótico caricato.
 
 ---
 
@@ -96,12 +101,13 @@ Trevin, pequeno mascote robótico 3D premium com corpo preto grafite fosco (#141
 
 ## 6. Como Configurar o Trevin como Ingredient no Google Labs Flow
 
-1. **Melhor imagem base hoje no repositório:**
-   - [imagens/logo-trevin.png](../../imagens/logo-trevin.png) tem o Trevin em fundo preto limpo, mas contém o texto "Jogos Bem Feitos" na parte inferior.
-   - [imagens/trevin1.png](../../imagens/trevin1.png) tem o Trevin no estúdio, mas contém o texto "Mais jogos / Mais possibilidades" na parede esquerda.
+1. **Melhores imagens base hoje no repositório:**
+   - [gerados/social/2026/12/carrossels/06-12-trevin-explica-03/slide1.jpg](../../gerados/social/2026/12/carrossels/06-12-trevin-explica-03/slide1.jpg): mostra o Trevin **de corpo inteiro (incluindo os dois pés)** sobre fundo preto `#050505` sem nenhuma sobreposição de texto no corpo, com olhos ovais explicativos. É a fonte mais limpa para recortar o corpo inteiro em fundo preto.
+   - [imagens/trevin1.png](../../imagens/trevin1.png): mostra o Trevin **de corpo inteiro (incluindo os dois pés)** no estúdio fazendo joinha com olhos em arco feliz, mas possui texto na parede superior esquerda ("Mais jogos / Mais possibilidades").
+   - [imagens/logo-trevin.png](../../imagens/logo-trevin.png): mostra o Trevin em fundo preto fazendo joinha com olhos em arco feliz, mas o texto "Jogos Bem Feitos" sobrepõe a pontinha inferior dos pés.
 2. **Ação recomendada antes de subir no Flow (evita vazamento de texto):**
-   - Faça um recorte quadrado ou 3:4 de `imagens/logo-trevin.png` removendo apenas o texto "Jogos Bem Feitos" da base (ou salve uma versão limpa como `imagens/trevin-ingredient-limpo.png` em fundo preto `#050505`) e suba esse arquivo como o **Ingredient principal do personagem `Trevin`** no Google Labs Flow.
-   - Se quiser incluir uma segunda referência de ângulo/expressão explicativa, recorte o Trevin de `gerados/social/2026/12/carrossels/06-12-trevin-explica-03/slide1.jpg` (sem texto e sem logo) para o Flow conhecer também o formato de olhos ovais.
+   - Recorte o Trevin de corpo inteiro de `slide1.jpg` (em fundo preto `#050505`, removendo o título no topo, o selo `1 / 6` e o logo no canto inferior direito) e salve como `imagens/trevin-ingredient-limpo.png` para usar como **Ingredient principal do personagem `Trevin`**.
+   - Se quiser uma segunda referência com olhos em arco feliz e joinha, use um recorte fechado de `imagens/trevin1.png` removendo a parede com texto à esquerda (ou o tronco/cabeça de `imagens/logo-trevin.png` acima do wordmark).
 3. **Por que isso importa:** se uma imagem de *Ingredient* contiver texto escrito ("Jogos Bem Feitos" ou "Mais jogos"), o Veo tende a tentar recriar rabiscos parecidos com texto no fundo das cenas de vídeo.
 
 ---

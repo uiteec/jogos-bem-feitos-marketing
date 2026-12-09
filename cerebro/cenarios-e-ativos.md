@@ -18,7 +18,7 @@ Atenção aos nomes atuais dos arquivos em `imagens/` para evitar subir o ativo 
 
 ### Ativo adicional recomendado para criar antes da primeira bateria no Flow
 
-- **`imagens/trevin-ingredient-limpo.png`:** recorte de `imagens/logo-trevin.png` mantendo somente o Trevin inteiro centralizado em fundo preto `#050505`, sem o texto "Jogos Bem Feitos" embaixo. Esse será o ativo mais confiável para subir na aba **Ingredients** do Google Labs Flow sem contaminação de texto.
+- **`imagens/trevin-ingredient-limpo.png`:** recorte de corpo inteiro do Trevin (com os dois pés visíveis) em fundo preto `#050505`, extraído de `gerados/social/2026/12/carrossels/06-12-trevin-explica-03/slide1.jpg` (removendo texto e logo). Como o wordmark em `imagens/logo-trevin.png` encosta na base dos pés, `slide1.jpg` gera o recorte mais limpo de corpo inteiro para subir na aba **Ingredients** do Google Labs Flow sem contaminação de texto.
 
 ---
 

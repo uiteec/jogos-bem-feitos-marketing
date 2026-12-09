@@ -1,0 +1,22 @@
+import React from "react";
+import { Composition } from "remotion";
+import { Reel1212 } from "./reels/Reel1212/Reel1212";
+import {
+  REEL_12_12_DURATION_FRAMES,
+  REEL_12_12_FPS,
+} from "./reels/Reel1212/timings";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="Reel1212"
+        component={Reel1212}
+        durationInFrames={REEL_12_12_DURATION_FRAMES}
+        fps={REEL_12_12_FPS}
+        width={1080}
+        height={1920}
+      />
+    </>
+  );
+};
