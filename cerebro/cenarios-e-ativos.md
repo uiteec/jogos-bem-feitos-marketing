@@ -90,7 +90,10 @@ Setting: ultra-clean minimalist dark studio stage with deep matte black backgrou
 
 - **Trilha musical:** instrumental tecnológica, moderna, minimalista e limpa (pulso eletrônico suave ou lo-fi tech discreto). Volume sempre bem abaixo da voz (cerca de -18 dB a -22 dB relativo à narração) para a fala do Trevin ficar 100% inteligível.
 - **Efeitos sonoros (SFX):** apenas toques sutis de interface (clique limpo, transição curta suave, micro-bip discreto quando o Trevin pisca ou levanta a mão). Nada de barulhos caricatos de desenho animado ou sino de caça-níquel.
-- **Legendas (sempre em pós-produção, nunca no Flow):**
-  - Fonte sans-serif geométrica bold (ex.: Inter Bold ou Montserrat Bold, alinhada ao site e aos carrosséis).
+- **Legendas e elementos visuais (sempre dentro da Safe Zone oficial 1080 × 1920):**
+  - Fonte sans-serif geométrica bold (`Plus Jakarta Sans` / `Inter Bold`, alinhada ao site e aos carrosséis).
   - Texto branco (`#FFFFFF`) com destaque pontual em verde-limão (`#6DDE00`) ou azul (`#009DFF`) em 1 ou 2 palavras-chave por frase.
-  - Posicionadas na zona segura central-inferior do Reels (acima dos 25% inferiores ocupados pela legenda e botões do Instagram).
+  - **Margens obrigatórias em todos os Reels (`1080 × 1920`):**
+    - Topo livre: **14% (`269 px`)**
+    - Base livre: **35% (`672 px`)** no padrão rigoroso Meta (protege até se impulsionar/virar anúncio) ou mínimo **25% (`480 px`)** em Reels estritamente orgânicos
+    - Laterais livres: **6% (`65 px`)** na esquerda e **12% a 14% (`130 a 150 px`)** no lado direito inferior (pilha de ícones do Instagram).

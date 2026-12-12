@@ -32,3 +32,20 @@ export const COLORS = {
   danger: "#FF5E5B",
   dangerSoft: "rgba(255, 94, 91, 0.16)",
 } as const;
+
+// Official Instagram Reels Safe Zone constants for 1080x1920 (9:16)
+export const REELS_SAFE_ZONE = {
+  width: 1080,
+  height: 1920,
+  /** Top 14% (269px): Reels header, back/camera icons, notch/Dynamic Island */
+  top: 270,
+  /** Bottom 35% (672px): Official Meta strict safe zone (username, expanded caption, audio, Ads CTA) */
+  bottomStrict: 672,
+  /** Bottom 25% (480px): Minimum organic Reels safe zone (username + 2-line caption + audio bar) */
+  bottomOrganic: 480,
+  /** Left 6% (65px): side crop buffer */
+  left: 72,
+  /** Right 6% (65px) upper, 140px lower-right where Like/Comment/Share/Save buttons sit */
+  rightUpper: 72,
+  rightIcons: 145,
+} as const;

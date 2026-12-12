@@ -49,10 +49,12 @@ Use quando quiser criar um clipe curto rápido (6 a 8s) ou um teste de gancho/CT
 2. **Mude uma variável por vez:** ao continuar uma cena com *Frames to Video* ou *SceneBuilder*, troque apenas o ângulo de câmera OU o gesto do personagem, mantendo cenário e iluminação travados.
 3. **Encadeamento limpo (Frames to Video):** quando uma cena do Trevin precisa durar mais que 8s ou mudar para um close mais fechado, extraia o último frame nítido do Clipe 1 e suba como **Start Frame** do Clipe 2.
 4. **Zero texto gerado pelo Veo:** nunca peça para o Flow escrever títulos, legendas, números de loteria, nomes de estratégias ou "Link na bio" na imagem. Toda tipografia entra na pós-produção para garantir português perfeito e identidade visual idêntica aos carrosséis.
-5. **Zona segura do Instagram Reels (9:16):**
-   - Mantenha a cabeça e o visor do Trevin centralizados na faixa entre **20% e 58% da altura da tela**.
-   - Deixe os **15% superiores** livres (barra de Reels), os **25% inferiores** livres (legenda e descrição) e a **margem direita** livre (botões de curtir/comentar/compartilhar).
-   - Evite enquadramentos em que o Trevin fique colado na borda inferior ou direita.
+5. **Zona segura oficial do Instagram Reels (`1080 × 1920`, especificação Meta):**
+   - **Topo (`14%` = `269 px`):** manter livre de textos, barra de progresso e elementos críticos (onde ficam o cabeçalho do Reels, botão voltar, câmera e recorte da tela do celular).
+   - **Base (`35%` = `672 px` no padrão rigoroso Meta/Ads, ou mínimo absoluto de `25%` = `480 px` em Reels orgânicos):** onde o Instagram sobrepõe foto de perfil, `@username`, descrição/legenda, faixa de áudio e eventual botão de anúncio. *(Atenção: 15% embaixo, equivalente a 288 px, não é suficiente; ainda fica coberto pelo nome de usuário e descrição.)*
+   - **Laterais (`6%` = `65 px` na esquerda e topo direito):** proteção contra corte em telas mais estreitas.
+   - **Quadrante inferior direito (`120 a 150 px` da borda direita, ~12% a 14%):** onde fica a pilha vertical de ícones de interação (Curtir, Comentar, Enviar, Salvar e Áudio). Evite colocar textos ou valores importantes encostados nessa margem.
+   - **Área útil 100% blindada (padrão rigoroso Meta):** caixa central de `950 × 979 px` (`X: 65 a 1015 px`, `Y: 269 a 1248 px`). No Flow, mantenha a cabeça e o visor do Trevin centralizados dentro dessa faixa.
 
 ---
 
