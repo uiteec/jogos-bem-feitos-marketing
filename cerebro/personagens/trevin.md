@@ -73,6 +73,7 @@ Usar exatamente esta especificação tanto em ferramentas de TTS/dublagem (Modo 
   - **Modelo:** `Eleven v4` (`eleven_v4`)
   - **Estabilidade:** `50%`
   - **Similaridade:** `43%`
+  - **Velocidade padrão nos Reels:** `1,08x` (levemente mais ágil e dinâmica para retenção no Instagram, mantendo naturalidade e tom original)
 - **Idioma:** Português brasileiro (pt-BR), dicção limpa e cristalina.
 - **Timbre:** voz masculina jovem-adulta **clara, aberta e energética na medida certa** (*bright, upbeat and clear*), com carisma de assistente de IA simpático e confiante (nunca grave/pesada demais, nunca robô metálico caricato, nunca voz infantil).
 - **Ritmo:** vivo, articulado e natural, sem arrastar mas sem atropelar as palavras.

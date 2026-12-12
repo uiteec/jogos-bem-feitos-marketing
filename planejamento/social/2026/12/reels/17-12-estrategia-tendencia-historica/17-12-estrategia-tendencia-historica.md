@@ -9,41 +9,46 @@
 | Objetivo | Educação / Cadastros |
 | Métrica principal | Salvamentos e cliques no link |
 
-**Ideia:** aprofundar a estratégia "Tendência Histórica" (a mais visual e fácil de explicar em vídeo), mostrando como ela classifica as dezenas.
+**Ideia:** partir de um comportamento que todo jogador reconhece (apostar tudo nas dezenas que mais saem ou tudo nas atrasadas) e mostrar como o Trevin resolve isso com a Tendência Histórica: classifica as dezenas em quatro grupos, monta o jogo misturando os grupos e dá um score de aderência. O valor para quem assiste é aprender o que significa cada grupo e por que jogar só num deles é apostar num palpite só.
 
-**Hook:** "Quentes, neutras, atrasadas e frias. Não é chute, é classificação."
+**Hook:** "Tem gente que só joga nas dezenas que mais saíram. Tem gente que só joga nas atrasadas. Os dois estão apostando tudo num palpite só."
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `17-12-audio-fala.md` e `17-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `17-12-audio-fala.md` e `17-12-audio-narracao.md`). Gerar a narração, medir a duração de cada fala e só então cortar os clipes de cada cena.
+
+**Duração estimada:** 35 a 40 segundos.
 
 ## Roteiro (cenas mapeadas às falas)
 
-**Cena 1 (0–4s)**
-Fala 1 (hook) sobre fundo neutro ou com o app fechado, prestes a abrir.
+**Cena 1 (0–6s) · Fala 1**
+Trevin no Estúdio, olhando para a câmera com cara de quem conhece o hábito. Pode entrar de leve, ao fundo ou num canto, um volante com as dezenas marcadas todas "do mesmo jeito".
 
-**Cena 2 (4–12s)**
-Tela do app mostrando as dezenas coloridas por classificação: quentes (saíram bastante recentemente), neutras, atrasadas, frias, visual limpo tipo mapa de calor, enquanto o Trevin narra a Fala 2.
+**Cena 2 (6–15s) · Fala 2**
+Tela real do app com as 25 dezenas da Lotofácil. Cada grupo acende na sua cor no momento em que o Trevin o cita (quentes, neutras, atrasadas, frias), até formar o mapa de calor completo.
 
-**Cena 3 (12–16s)**
-Fala 3, mostrando o jogo montado com a proporção entre os grupos.
+**Cena 3 (15–21s) · Fala 3**
+Resultado de um concurso real da Lotofácil sobre o mapa de calor: as 15 dezenas sorteadas aparecem com as cores dos grupos, mostrando que veio misturado. Usar um concurso de verdade e conferir as cores antes de gravar.
 
-**Cena 4 (16–19s)**
-Fala 4, reforço de que é classificação de comportamento passado, não previsão.
+**Cena 4 (21–28s) · Fala 4**
+Tela real do gerador com a Tendência Histórica selecionada, o jogo montado (dezenas coloridas pelos grupos) e o score de aderência aparecendo com o selo.
 
-**Cena 5 (19–20s)**
-CTA final, Fala 5.
+**Cena 5 (28–34s) · Fala 5**
+Trevin no Palco Preto, tom tranquilo e honesto. Na segunda frase, leve sorriso de confiança.
+
+**Cena 6 (34–37s) · Fala 6**
+CTA final com Trevin e logo.
 
 ## Direção visual
 
-O mapa de calor das dezenas é o elemento visual central, vale investir num visual bonito e legível aqui, é o momento mais "prova de inteligência do produto" do reel. Cores consistentes com a identidade da marca (evitar paleta de cassino/dourado).
+O mapa de calor é o elemento central. Vale investir num visual bonito e legível: quatro cores bem distintas, consistentes com a identidade da marca (evitar dourado e paleta de cassino). A Cena 3 é o momento "faz sentido" do vídeo, então o resultado real precisa ficar fácil de ler mesmo no celular.
 
 ## Legenda
 
-"Quente, atrasada, fria: são só formas de organizar o que já aconteceu, não um palpite sobre o que vai acontecer. É uma das 5 estratégias do gerador, testa e me conta o que achou."
+Ver `17-12-descricao-postagem.md`.
 
-**CTA:** Testar essa estratégia.
-
-**Hashtags:** #Lotofácil #Estratégia
+**CTA:** Testar a Tendência Histórica.
 
 ## Cuidado editorial
 
-Reforçar sempre: classificação de comportamento passado, não previsão de resultado futuro.
+- O vídeo fala de comportamento passado e de critério de montagem. Nunca dizer que a estratégia "aumenta a chance de ganhar" ou prevê o próximo sorteio: isso é vetado pelas regras de compliance (`cerebro/regras-editoriais-e-compliance.md`, seção 3) e por CONAR/Meta.
+- A frase honesta não é um aviso negativo no fim. Ela entra como argumento: "sorteio é sorteio, nenhuma dezena tem mais chance que outra. A diferença é que você para de jogar no impulso e passa a jogar com critério."
+- Fala 3 ("um resultado quase nunca vem só de quentes ou só de atrasadas") é uma constatação sobre o passado, não uma promessa. Não reforçar com texto na tela do tipo "por isso funciona".
