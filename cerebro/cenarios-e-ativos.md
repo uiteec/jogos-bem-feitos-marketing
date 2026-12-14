@@ -90,10 +90,14 @@ Setting: ultra-clean minimalist dark studio stage with deep matte black backgrou
 
 - **Trilha musical:** instrumental tecnológica, moderna, minimalista e limpa (pulso eletrônico suave ou lo-fi tech discreto). Volume sempre bem abaixo da voz (cerca de -18 dB a -22 dB relativo à narração) para a fala do Trevin ficar 100% inteligível.
 - **Efeitos sonoros (SFX):** apenas toques sutis de interface (clique limpo, transição curta suave, micro-bip discreto quando o Trevin pisca ou levanta a mão). Nada de barulhos caricatos de desenho animado ou sino de caça-níquel.
-- **Legendas e elementos visuais (sempre dentro da Safe Zone oficial 1080 × 1920):**
+- **Legendas e elementos visuais dos novos Reels (sempre dentro da Safe Zone oficial 1080 × 1920):**
   - Fonte sans-serif geométrica bold (`Plus Jakarta Sans` / `Inter Bold`, alinhada ao site e aos carrosséis).
   - Texto branco (`#FFFFFF`) com destaque pontual em verde-limão (`#6DDE00`) ou azul (`#009DFF`) em 1 ou 2 palavras-chave por frase.
-  - **Margens obrigatórias em todos os Reels (`1080 × 1920`):**
-    - Topo livre: **14% (`269 px`)**
-    - Base livre: **35% (`672 px`)** no padrão rigoroso Meta (protege até se impulsionar/virar anúncio) ou mínimo **25% (`480 px`)** em Reels estritamente orgânicos
-    - Laterais livres: **6% (`65 px`)** na esquerda e **12% a 14% (`130 a 150 px`)** no lado direito inferior (pilha de ícones do Instagram).
+  - **Margens obrigatórias em todos os novos Reels (`1080 × 1920`):**
+    - Topo livre: **13% (`250 px`)**
+    - Base livre: **24% (`460 px`)** em Reels orgânicos (ou **35% / `672 px`** se for peça paga para Meta Ads)
+    - Laterais livres simétricas: **13% (`140 px`)** na esquerda e **13% (`140 px`)** na direita (evita poluição visual e protege contra a pilha de ícones da direita).
+  - **Ordem vertical fixa dentro da zona segura (`X: 140..940 px`, `Y: 250..1460 px`):**
+    1. Faixa superior (`Y: 250..500 px`): Título / Headline
+    2. Faixa central (`Y: 500..1220 px`): Trevin ou visual principal
+    3. Faixa inferior (`Y: 1240..1460 px`, `bottom: 460 px`): Legenda sincronizada.

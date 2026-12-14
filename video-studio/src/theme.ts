@@ -34,18 +34,28 @@ export const COLORS = {
 } as const;
 
 // Official Instagram Reels Safe Zone constants for 1080x1920 (9:16)
+// Standard for all NEW Reels (combined reference video + Meta guidelines)
 export const REELS_SAFE_ZONE = {
   width: 1080,
   height: 1920,
-  /** Top 14% (269px): Reels header, back/camera icons, notch/Dynamic Island */
-  top: 270,
-  /** Bottom 35% (672px): Official Meta strict safe zone (username, expanded caption, audio, Ads CTA) */
-  bottomStrict: 672,
-  /** Bottom 25% (480px): Minimum organic Reels safe zone (username + 2-line caption + audio bar) */
-  bottomOrganic: 480,
-  /** Left 6% (65px): side crop buffer */
-  left: 72,
-  /** Right 6% (65px) upper, 140px lower-right where Like/Comment/Share/Save buttons sit */
-  rightUpper: 72,
-  rightIcons: 145,
+  /** Top 13% (250px): Reels header, back/camera icons, notch/Dynamic Island */
+  top: 250,
+  /** Bottom 24% (460px): Organic Reels safe zone (above @username, caption, audio bar) */
+  bottom: 460,
+  /** Bottom 35% (672px): Strict Meta Ads safe zone (when running paid CTA button) */
+  bottomAdsStrict: 672,
+  /** Symmetric 13% (140px) side margins: clean centered frame & clears right-side Like/Comment/Share buttons */
+  left: 140,
+  right: 140,
+  /** Usable centered box dimensions */
+  contentWidth: 800,   // 1080 - 140 - 140
+  contentHeight: 1210, // 1920 - 250 - 460
+  /** 3 vertical bands inside the safe zone */
+  bands: {
+    headlineTop: 250,
+    headlineMaxBottom: 500,
+    centerTop: 500,
+    centerMaxBottom: 1220,
+    captionsBottom: 460, // sits cleanly at Y: ~1260..1460
+  },
 } as const;
