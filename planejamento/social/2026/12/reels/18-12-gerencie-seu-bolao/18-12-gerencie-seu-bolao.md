@@ -1,8 +1,8 @@
-# Reel 24/12: "Quem organiza o bolão do seu grupo hoje?"
+# Reel 18/12: "Quem organiza o bolão do seu grupo hoje?"
 
 | Campo | Valor |
 |---|---|
-| Data | Qui 24/12 |
+| Data | Sex 18/12 |
 | Rede | Instagram / TikTok |
 | Funil | Fundo |
 | Capítulo | 5 – Bolões |
@@ -13,7 +13,7 @@
 
 **Hook:** "Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?"
 
-**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `24-12-audio-fala.md` e `24-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
+**Formato:** áudio primeiro, vídeo depois. O Trevin narra o vídeo inteiro em 1ª pessoa (ver `18-12-audio-fala.md` e `18-12-audio-narracao.md`). Gerar a narração, medir a duração real de cada fala e só então cortar os clipes de cada cena já ajustados a esse tempo.
 
 ## Roteiro (cenas mapeadas às falas)
 
@@ -23,14 +23,14 @@ Print estilizado de um grupo de WhatsApp caótico: mensagens tipo "já paguei", 
 **Cena 2 (5–9s)**
 Fala 2, nomeando o problema.
 
-**Cena 3 (9–15s)**
-Corte pra tela de "Jogadores" do app: participantes cadastrados, jogos vinculados a cada aposta, tudo num só lugar, enquanto o Trevin narra a Fala 3.
+**Cena 3 (9–14s)**
+Corte pra tela de "Jogadores" e bolão do app: participantes cadastrados, saldos, cotas e jogos vinculados a cada aposta num só lugar, enquanto o Trevin narra a Fala 3.
 
-**Cena 4 (15–19s)**
-Fala 4, reforço.
+**Cena 4 (14–20s)**
+Tela mostrando o link público somente leitura do bolão (com acompanhamento transparente pelo grupo) e o cálculo automático do resultado e da premiação por cota, enquanto o Trevin narra a Fala 4.
 
-**Cena 5 (19–20s)**
-CTA final, Fala 5.
+**Cena 5 (20–24s)**
+CTA final de conta grátis com Trevin e logo, Fala 5.
 
 ## Direção visual
 
@@ -38,8 +38,8 @@ Cena 1 precisa parecer genuinamente caótica (várias mensagens sobrepostas, sen
 
 ## Legenda
 
-"Bolão de amigo ou de trabalho sempre esbarra na mesma parte: organizar quem tá dentro e o que cada um já resolveu. Isso sai do grupo de WhatsApp e vai pro lugar certo."
+Ver `18-12-descricao-postagem.md`.
 
-**CTA:** Criar um bolão.
+**CTA:** Criar conta grátis e montar seu próximo bolão.
 
 **Hashtags:** nenhuma.

@@ -1,16 +1,16 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "Agrupe seus jogos do seu jeito"
 
-Reel 22/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
+Reel 16/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
 
 ---
 
 ## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)
 
 1. **"80 jogos salvos não é organização. É bagunça com nome bonito."**
-2. **"Ter muitos jogos não é o problema. Não ter como separar o que é o quê, é."**
-3. **"Eu agrupo do jeito que fizer sentido pra você."**
-4. **"Por campanha, por estratégia, por time."**
-5. **"Organiza os seus. Link na bio."**
+2. **"Ter muitos jogos não é o problema. Perder tempo procurando o que vai jogar na hora de apostar, é."**
+3. **"Eu separo seus jogos em grupos do seu jeito: por estratégia, por concurso ou pelo bolão da firma."**
+4. **"Na hora de apostar, você escolhe o grupo e leva tudo pronto pro site da Caixa em segundos."**
+5. **"Cria sua conta grátis e organiza seus jogos. Link na bio."**
 
 Ler como um áudio único e contínuo (não 5 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.
 
@@ -21,10 +21,10 @@ Ler como um áudio único e contínuo (não 5 arquivos separados): as pausas nat
 | Fala | Cena correspondente | Duração estimada* |
 |---|---|---|
 | 1. "80 jogos salvos não é..." | Cena 1 (lista sem separação) | ~4s |
-| 2. "Ter muitos jogos não é o problema..." | Cena 2 (reforço da dor) | ~3–4s |
-| 3. "Eu agrupo do jeito que fizer sentido..." | Cena 3, início (tela de grupos) | ~3–4s |
-| 4. "Por campanha, por estratégia, por time." | Cena 3, fim / Cena 4 | ~3s |
-| 5. "Organiza os seus. Link na bio." | Cena 5 (CTA) | ~2–3s |
+| 2. "Ter muitos jogos não é o problema..." | Cena 2 (reforço da dor) | ~4s |
+| 3. "Eu separo seus jogos em grupos..." | Cena 3 (tela de grupos nomeados) | ~5s |
+| 4. "Na hora de apostar, você escolhe..." | Cena 4 (envio do grupo para a Caixa) | ~5s |
+| 5. "Cria sua conta grátis..." | Cena 5 (CTA conta grátis) | ~3s |
 
 *Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.
 
@@ -60,4 +60,4 @@ Trilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos son
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `22-12-agrupe-seus-jogos.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `16-12-agrupe-seus-jogos.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.

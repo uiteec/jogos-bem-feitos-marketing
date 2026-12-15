@@ -1,17 +1,18 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "Quem organiza o bolão do seu grupo hoje?"
 
-Reel 24/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
+Reel 18/12, mesmo formato dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois gerar os clipes de vídeo de cada cena já ajustados para caber nesse tempo, não o contrário.
 
 ---
 
 ## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)
 
 1. **"Quem organiza o bolão do seu grupo hoje? Ainda é você, no braço?"**
-2. **"Organizar bolão em grupo de WhatsApp funciona até dar errado uma vez."**
-3. **"Eu organizo os jogadores, os jogos e as apostas do seu bolão num lugar só."**
-4. **"Cria seu bolão. Link na bio."**
+2. **"Controlar quem pagou e dividir jogo no WhatsApp funciona até dar confusão uma vez."**
+3. **"Eu organizo os jogadores, os saldos, as cotas e os jogos do bolão num lugar só."**
+4. **"Gero o link público pro pessoal acompanhar tudo e já calculo o resultado e a premiação por cota."**
+5. **"Monta seu próximo bolão sem dor de cabeça. Cria sua conta grátis no link na bio."**
 
-Ler como um áudio único e contínuo (não 4 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.
+Ler como um áudio único e contínuo (não 5 arquivos separados): as pausas naturais entre as falas marcam o corte entre as cenas do vídeo depois.
 
 ---
 
@@ -19,10 +20,11 @@ Ler como um áudio único e contínuo (não 4 arquivos separados): as pausas nat
 
 | Fala | Cena correspondente | Duração estimada* |
 |---|---|---|
-| 1. "Quem organiza o bolão..." | Cena 1 (WhatsApp caótico) | ~5s |
-| 2. "Organizar bolão em grupo de WhatsApp..." | Cena 2 (reforço do problema) | ~3–4s |
-| 3. "Eu organizo os jogadores, os jogos..." | Cena 3 (tela de jogadores) | ~5–6s |
-| 4. "Cria seu bolão. Link na bio." | Cena 4/5 (CTA) | ~2–3s |
+| 1. "Quem organiza o bolão..." | Cena 1 (WhatsApp caótico) | ~4s |
+| 2. "Controlar quem pagou..." | Cena 2 (reforço da dor) | ~4s |
+| 3. "Eu organizo os jogadores, os saldos..." | Cena 3 (tela de jogadores, saldos e cotas) | ~5s |
+| 4. "Gero o link público..." | Cena 4 (link público + cálculo por cota) | ~6s |
+| 5. "Monta seu próximo bolão..." | Cena 5 (CTA conta grátis) | ~4s |
 
 *Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série.
 
@@ -57,4 +59,4 @@ Trilha instrumental (tecnológica, moderna, minimalista, discreta) e efeitos son
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `24-12-gerencie-seu-bolao.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `18-12-gerencie-seu-bolao.md` já foi escrito considerando esse formato narrado (sem "Texto:" mudo na tela). Ao gerar os prompts de vídeo de cada cena, usar as durações reais medidas neste áudio, não as estimativas acima.

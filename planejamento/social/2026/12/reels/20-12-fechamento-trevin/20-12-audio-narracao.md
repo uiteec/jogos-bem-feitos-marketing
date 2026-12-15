@@ -1,16 +1,17 @@
 # ÁUDIO: NARRAÇÃO COMPLETA: "Eu organizo, eu gero, eu insiro, eu resgato"
 
-Reel 29/12, fechamento do mês, mesmo formato narrado dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois montar os clipes de cada cena (que aqui são majoritariamente prints reais já gravados ao longo do mês) já ajustados a esse tempo.
+Reel 20/12, fechamento do mês, mesmo formato narrado dos reels anteriores da série: **o Trevin narra o vídeo inteiro**, em 1ª pessoa. Gerar este áudio primeiro (TTS/dublagem), medir a duração real de cada fala, e só depois montar os clipes de cada cena (que aqui são majoritariamente prints reais já gravados ao longo do mês) já ajustados a esse tempo.
 
 ---
 
 ## ROTEIRO DE FALA (ordem de leitura, para gravar como um áudio contínuo)
 
-1. **"Foi isso que eu te mostrei até aqui. Recapitulando."**
-2. **"Eu organizo. Eu gero. Eu insiro. Eu resgato. Você decide."**
-3. **"Cria sua conta grátis e começa 2027 com tudo isso já rodando."**
+1. **"Chega de montar jogo no chute, digitar tudo na mão e organizar bolão no WhatsApp."**
+2. **"Eu gero seus jogos com estratégia, organizo seus grupos e bolões, ajudo a preencher na Caixa e confiro o resultado por cota."**
+3. **"Eu gero. Eu organizo. Eu insiro. Eu confiro. Você decide."**
+4. **"Cria sua conta grátis no link na bio e começa 2027 jogando em outro nível."**
 
-Ler como um áudio único e contínuo (não 3 arquivos separados): a Cena 2 (montagem de prints do mês, 3-14s) fica sem fala nova, só com a trilha por cima, então deixar uma pausa deliberadamente mais longa entre a Fala 1 e a Fala 2 no áudio, pra dar espaço a esse trecho silencioso no vídeo.
+Ler como um áudio único e contínuo (não 4 arquivos separados): as pausas naturais entre as falas marcam os cortes das cenas.
 
 ---
 
@@ -18,10 +19,10 @@ Ler como um áudio único e contínuo (não 3 arquivos separados): a Cena 2 (mon
 
 | Fala | Cena correspondente | Duração estimada* |
 |---|---|---|
-| 1. "Foi isso que eu te mostrei..." | Cena 1 (avatar do Trevin) | ~3s |
-| (pausa, sem fala) | Cena 2 (montagem de prints do mês) | ~11s |
-| 2. "Eu organizo. Eu gero..." | Cena 3 (recap falado) | ~4s |
-| 3. "Cria sua conta grátis..." | Cena 4 (logo + CTA) | ~2–3s |
+| 1. "Chega de montar jogo no chute..." | Cena 1 (hook no Estúdio) | ~4–5s |
+| 2. "Eu gero seus jogos com estratégia..." | Cena 2 (montagem rápida das telas do app e extensão) | ~7–8s |
+| 3. "Eu gero. Eu organizo. Eu insiro..." | Cena 3 (recap falado em close) | ~4s |
+| 4. "Cria sua conta grátis no link na bio..." | Cena 4 (logo + CTA conta grátis) | ~4s |
 
 *Não apressar a fala para caber em 20 segundos. Se o áudio real sair mais longo, é preferível esticar a duração total do vídeo a acelerar a locução, mesma lição já aplicada nos reels anteriores da série. Como este reel reaproveita clipes já existentes, a duração da Cena 2 é a mais flexível de ajustar.
 
@@ -35,7 +36,7 @@ Esta narração não cita o nome "Trevin" em nenhuma fala. Caso alguma versão f
 
 ## VOZ DO TREVIN
 
-Português brasileiro (pt-BR). Voz masculina brasileira com timbre de personagem/assistente de IA, não uma voz humana genérica de locutor. Leve textura tecnológica/sintética perceptível no timbre, sem efeito robótico exagerado. Mesma identidade de voz já estabelecida em todos os reels de setembro, este é o fechamento da série, então a voz precisa soar reconhecível desde a primeira palavra.
+Português brasileiro (pt-BR). Voz oficial no ElevenLabs (`Marcus - Bright, Upbeat and Clear`, `eleven_v4`, velocidade `1.08x`), mantendo a mesma identidade de voz de todos os reels de dezembro.
 
 ### Ritmo por fala
 
@@ -55,4 +56,4 @@ Trilha instrumental (tecnológica, moderna, minimalista) sobe de intensidade na 
 
 ## O QUE ISSO MUDA NO ROTEIRO DE VÍDEO
 
-O roteiro em `29-12-fechamento-trevin.md` já foi escrito considerando esse formato narrado, com a Cena 2 marcada como trecho sem fala nova (reaproveitamento de prints do mês). Ao montar o vídeo, usar as durações reais medidas neste áudio, não as estimativas acima.
+O roteiro em `20-12-fechamento-trevin.md` já foi escrito considerando esse formato narrado, com a Cena 2 marcada como trecho sem fala nova (reaproveitamento de prints do mês). Ao montar o vídeo, usar as durações reais medidas neste áudio, não as estimativas acima.
