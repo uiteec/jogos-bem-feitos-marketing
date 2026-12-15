@@ -15,6 +15,11 @@ import {
   REEL_14_12_DURATION_FRAMES,
   REEL_14_12_FPS,
 } from "./reels/Reel1412/timings";
+import { Reel1612 } from "./reels/Reel1612/Reel1612";
+import {
+  REEL_16_12_DURATION_FRAMES,
+  REEL_16_12_FPS,
+} from "./reels/Reel1612/timings";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -40,6 +45,14 @@ export const RemotionRoot: React.FC = () => {
         component={Reel1412}
         durationInFrames={REEL_14_12_DURATION_FRAMES}
         fps={REEL_14_12_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Reel1612"
+        component={Reel1612}
+        durationInFrames={REEL_16_12_DURATION_FRAMES}
+        fps={REEL_16_12_FPS}
         width={1080}
         height={1920}
       />
