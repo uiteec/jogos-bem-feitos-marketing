@@ -53,7 +53,7 @@ Este nicho sofre forte ceticismo por causa de golpes que vendem "IA para acertar
 
 ## 4. Fila Imediata de Produção: Reels de Dezembro/2026
 
-Mapa prático dos **6 Reels planejados** em `planejamento/social/2026/12/reels/`, separando o que gerar no **Google Labs Flow** do que capturar diretamente da tela do produto:
+Mapa prático dos **7 Reels planejados** em `planejamento/social/2026/12/reels/`, separando o que gerar no **Google Labs Flow** do que capturar diretamente da tela do produto:
 
 | Data | Reel / Pasta | Cenas para Google Labs Flow | Cenas de Tela Real / Edição | Cuidado editorial específico |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@ Mapa prático dos **6 Reels planejados** em `planejamento/social/2026/12/reels/`
 | **Qua 16/12** | `16-12-agrupe-seus-jogos` ("Agrupe seus jogos do seu jeito") | **Cena 2 (Trevin no Estúdio, tom provocador leve)** + **Cena 5 (CTA conta grátis com Trevin no Palco Preto)** | **Cena 1:** gravação de lista longa sem separação; **Cenas 3 e 4:** tela real "Meus Jogos" com grupos nomeados reais e envio rápido do grupo para o site da Caixa | Remanejado de 22/12 para 16/12 (+2 dias) |
 | **Sex 18/12** | `18-12-gerencie-seu-bolao` ("Quem organiza o bolão do seu grupo hoje?") | **Cena 1/2 (B-roll de dor ou Trevin no Estúdio comentando o caos do WhatsApp)** + **Cena 5 (CTA conta grátis com Trevin)** | **Cena 1:** mock/print estilizado de WhatsApp caótico; **Cenas 3 e 4:** tela real de "Jogadores", saldos, cotas, link público somente leitura e cálculo automático por cota | Remanejado de 24/12 para 18/12 (+2 dias, fora da véspera de Natal) |
 | **Dom 20/12** | `20-12-fechamento-trevin` ("Eu gero, eu organizo, eu insiro, eu confiro") | **Cena 1 (Abertura de dor direta: Trevin no Estúdio)** + **Cena 3 (Recap falado: Trevin em close confiante)** + **Cena 4 (Palco Preto + Logo final)** | **Cena 2 (4 a 12s):** montagem rápida reaproveitando clipes reais de tela já gravados nos Reels anteriores | Remanejado de 29/12 para 20/12 (+2 dias); CTA direto de conta grátis |
+| **Seg 21/12** | `21-12-mega-da-virada` ("Um bilhão de reais! Já imaginou?") *(áudio já gerado)* | **Cenas 1, 2 e 6:** Trevin no Estúdio (hook e dica) e no Palco Preto + logo (pergunta final) | **Cena 3:** ilustração do grupo de amigos; **Cena 4:** mock de WhatsApp bagunçado (reaproveitar o de 18/12); **Cena 5:** tela real do bolão (jogadores, cotas, link público) | Confirmar a estimativa oficial do prêmio antes de publicar; hook cita o prêmio, então nada de dinheiro na tela e nada de "aumenta a chance" |
 
 ## 5. Convenção de Organização dos Prompts de Vídeo por Reel
 
